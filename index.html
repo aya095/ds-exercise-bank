@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Exercise Bank — CN4108</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   PASTEL PALETTE + ROOT
+═══════════════════════════════════════════════ */
+:root {
+  --cream:   #fdf8f0;
+  --cream2:  #f5ede0;
+  --cream3:  #edddd0;
+  --rose:    #f2c4ce;
+  --rose2:   #e8a0b0;
+  --rose3:   #d4788a;
+  --lavender:#d4c5f0;
+  --lav2:    #b8a8e0;
+  --lav3:    #8b75c5;
+  --sage:    #b8d8c0;
+  --sage2:   #8cbd98;
+  --sage3:   #5a9470;
+  --sky:     #b8d8f0;
+  --sky2:    #88bcde;
+  --sky3:    #4a8bb5;
+  --peach:   #f5d5b8;
+  --peach2:  #e8b888;
+  --peach3:  #c87840;
+  --mint:    #c5e8e0;
+  --mint2:   #90cfc0;
+  --mint3:   #4a9e90;
+  --lilac:   #e0c8f0;
+  --lilac2:  #c5a8e0;
+  --lilac3:  #9055b5;
+  --butter:  #f5eab8;
+  --butter2: #e8d280;
+  --butter3: #b89820;
+  --ink:     #2d2535;
+  --ink2:    #4a4058;
+  --ink3:    #7a6e8a;
+  --white:   #ffffff;
+  --shadow:  rgba(45,37,53,0.08);
+  --shadow2: rgba(45,37,53,0.15);
+  --mono: 'JetBrains Mono', monospace;
+  --display: 'Playfair Display', Georgia, serif;
+  --body: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ═══════════════════════════════════════════════
+   RESET + BASE
+═══════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════════════════════
+   BACKGROUND TEXTURE
+═══════════════════════════════════════════════ */
+body::before{
+  content:'';
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:
+    radial-gradient(ellipse 800px 600px at 10% 20%, rgba(212,197,240,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 500px at 85% 80%, rgba(184,216,192,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 500px 400px at 60% 10%, rgba(242,196,206,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 700px 500px at 20% 90%, rgba(184,216,240,0.18) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ═══════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════ */
+.layout{display:flex;min-height:100vh;position:relative;z-index:1}
+.sidebar{
+  width:280px;min-width:280px;
+  background:rgba(253,248,240,0.85);
+  backdrop-filter:blur(20px);
+  border-right:1.5px solid var(--cream3);
+  position:sticky;top:0;height:100vh;
+  overflow-y:auto;display:flex;flex-direction:column;
+  box-shadow:4px 0 24px var(--shadow);
+}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--cream3);border-radius:2px}
+.main{flex:1;overflow:hidden}
+.inner{max-width:960px;margin:0 auto;padding:48px 40px 120px}
+
+/* ═══════════════════════════════════════════════
+   SIDEBAR INTERNALS
+═══════════════════════════════════════════════ */
+.sb-header{padding:28px 22px 20px;border-bottom:1.5px solid var(--cream3)}
+.sb-logo{
+  font-family:var(--display);font-size:22px;font-weight:900;
+  color:var(--ink);line-height:1.2;margin-bottom:4px;
+}
+.sb-logo span{color:var(--rose3)}
+.sb-sub{font-size:12px;color:var(--ink3);font-weight:500}
+
+/* Search */
+.sb-search{margin:14px 18px;position:relative}
+.sb-search input{
+  width:100%;background:var(--cream2);border:1.5px solid var(--cream3);
+  border-radius:12px;padding:9px 12px 9px 36px;
+  color:var(--ink);font-family:var(--body);font-size:13px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.sb-search input:focus{border-color:var(--lav2);box-shadow:0 0 0 3px rgba(184,168,224,0.2)}
+.sb-search input::placeholder{color:var(--ink3)}
+.sb-search-icon{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  color:var(--ink3);font-size:14px;pointer-events:none;
+}
+
+/* Progress */
+.sb-progress{padding:10px 22px;display:flex;align-items:center;gap:10px}
+.sb-prog-wrap{flex:1}
+.sb-prog-bar{height:5px;background:var(--cream3);border-radius:3px;overflow:hidden}
+.sb-prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--rose2),var(--lav2),var(--sage2));
+  border-radius:3px;transition:width .5s ease;width:0%;
+}
+.sb-prog-label{font-size:11px;color:var(--ink3);font-family:var(--mono);white-space:nowrap}
+.sb-prog-text{font-size:11px;color:var(--ink3);margin-top:3px}
+
+/* Stats pills */
+.sb-stats{display:flex;gap:6px;padding:0 18px 14px;flex-wrap:wrap}
+.stat-pill{
+  padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;
+  font-family:var(--mono);letter-spacing:.5px;
+}
+
+/* Nav */
+.nav-section{padding:10px 22px 4px}
+.nav-section-label{
+  font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.nav-section-label::after{content:'';flex:1;height:1px;background:var(--cream3)}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 12px;border-radius:10px;cursor:pointer;
+  font-size:13px;font-weight:500;color:var(--ink2);
+  transition:all .18s;text-decoration:none;border:1.5px solid transparent;
+  margin-bottom:3px;
+}
+.nav-item:hover{background:var(--cream2);color:var(--ink)}
+.nav-item.active{background:var(--white);color:var(--ink);border-color:var(--cream3);box-shadow:0 2px 8px var(--shadow)}
+.nav-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.nav-count{
+  margin-left:auto;font-size:10px;font-weight:700;font-family:var(--mono);
+  padding:1px 6px;border-radius:6px;background:var(--cream3);color:var(--ink3);
+}
+
+.sb-footer{
+  margin-top:auto;padding:16px 22px;border-top:1.5px solid var(--cream3);
+  font-size:11px;color:var(--ink3);line-height:1.7;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero{margin-bottom:48px;position:relative}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);border:1.5px solid var(--cream3);
+  border-radius:30px;padding:5px 16px;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:16px;box-shadow:0 2px 8px var(--shadow);
+}
+.hero-h1{
+  font-family:var(--display);font-size:46px;font-weight:900;
+  line-height:1.05;color:var(--ink);margin-bottom:14px;letter-spacing:-1px;
+}
+.hero-h1 .hl-rose{color:var(--rose3)}
+.hero-h1 .hl-lav{color:var(--lav3)}
+.hero-desc{
+  font-size:15px;color:var(--ink2);max-width:580px;line-height:1.75;
+  margin-bottom:24px;
+}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.hero-tag{
+  padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;
+  border:1.5px solid;
+}
+
+/* Filter bar */
+.filter-bar{
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:16px 20px;background:var(--white);
+  border-radius:16px;border:1.5px solid var(--cream3);
+  box-shadow:0 4px 20px var(--shadow);margin-bottom:36px;
+  align-items:center;
+}
+.filter-label{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.5px;margin-right:4px}
+.filter-btn{
+  padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;
+  border:1.5px solid var(--cream3);background:var(--cream2);
+  cursor:pointer;transition:all .18s;color:var(--ink2);font-family:var(--body);
+}
+.filter-btn:hover{border-color:var(--lav2);background:var(--white)}
+.filter-btn.active{background:var(--ink);color:var(--white);border-color:var(--ink)}
+
+/* Difficulty filter */
+.diff-filter{display:flex;gap:6px;margin-left:auto}
+.diff-btn{
+  padding:5px 12px;border-radius:16px;font-size:11px;font-weight:700;
+  border:1.5px solid;cursor:pointer;transition:all .18s;font-family:var(--body);
+  letter-spacing:.3px;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION HEADERS
+═══════════════════════════════════════════════ */
+.section{margin-bottom:56px;scroll-margin-top:24px}
+.section-header{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:24px;padding-bottom:16px;
+  border-bottom:2px solid var(--cream3);position:relative;
+}
+.section-header::after{
+  content:'';position:absolute;bottom:-2px;left:0;width:60px;height:2px;
+  border-radius:2px;
+}
+.section-icon{
+  width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;box-shadow:0 4px 12px var(--shadow);
+}
+.section-meta{flex:1}
+.section-title{font-family:var(--display);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.section-desc{font-size:12px;color:var(--ink3);font-weight:500}
+.section-pills{display:flex;gap:6px;align-items:center;margin-left:auto}
+.section-pill{
+  padding:4px 12px;border-radius:12px;font-size:10px;font-weight:700;
+  font-family:var(--mono);letter-spacing:.5px;border:1.5px solid;
+}
+
+/* ═══════════════════════════════════════════════
+   QUESTION CARDS
+═══════════════════════════════════════════════ */
+.q-card{
+  background:var(--white);border:1.5px solid var(--cream3);
+  border-radius:18px;margin-bottom:16px;overflow:hidden;
+  box-shadow:0 4px 20px var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  position:relative;
+}
+.q-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--shadow2)}
+.q-card.revealed{border-color:var(--sage2)}
+
+/* Card left accent bar */
+.q-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0 0 0 0;
+}
+
+/* Card header (clickable) */
+.q-header{
+  padding:20px 22px 18px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:14px;
+}
+.q-header:hover{background:rgba(0,0,0,.01)}
+
+/* Number badge */
+.q-num{
+  width:34px;height:34px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;
+  flex-shrink:0;margin-top:2px;
+}
+
+.q-content{flex:1;min-width:0}
+.q-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:5px;line-height:1.4}
+.q-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Badges */
+.badge{
+  padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700;
+  border:1.5px solid;letter-spacing:.3px;white-space:nowrap;font-family:var(--mono);
+}
+.badge-easy{background:rgba(184,216,192,.3);color:var(--sage3);border-color:var(--sage2)}
+.badge-med{background:rgba(184,216,240,.3);color:var(--sky3);border-color:var(--sky2)}
+.badge-hard{background:rgba(212,197,240,.3);color:var(--lav3);border-color:var(--lav2)}
+.badge-exam{background:rgba(242,196,206,.3);color:var(--rose3);border-color:var(--rose2)}
+.badge-source{background:var(--cream2);color:var(--ink3);border-color:var(--cream3)}
+
+.q-toggle{
+  flex-shrink:0;width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--cream2);border:1.5px solid var(--cream3);
+  color:var(--ink3);font-size:11px;transition:all .2s;cursor:pointer;
+  margin-top:2px;
+}
+.q-card.revealed .q-toggle{
+  background:var(--sage2);border-color:var(--sage3);color:var(--white);
+  transform:rotate(180deg);
+}
+
+/* IO Box */
+.q-io{
+  margin:0 22px 16px;padding:14px 16px;
+  background:var(--cream);border:1.5px solid var(--cream3);
+  border-radius:12px;display:flex;gap:12px;flex-wrap:wrap;
+}
+.q-io-col{flex:1;min-width:120px}
+.q-io-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;font-family:var(--mono)}
+.q-io-val{font-family:var(--mono);font-size:12px;color:var(--ink);line-height:1.6;white-space:pre-wrap}
+
+/* Hint */
+.q-hint{
+  margin:0 22px 16px;padding:10px 14px;
+  background:rgba(245,213,184,.25);border:1.5px solid var(--peach2);
+  border-radius:10px;display:flex;gap:8px;align-items:flex-start;
+}
+.q-hint-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.q-hint-text{font-size:12px;color:var(--peach3);font-weight:500;line-height:1.6}
+
+/* Reveal button */
+.q-reveal-btn{
+  margin:0 22px 18px;padding:10px 20px;
+  background:var(--ink);color:var(--white);
+  border:none;border-radius:12px;cursor:pointer;
+  font-family:var(--body);font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  transition:all .2s;width:fit-content;
+}
+.q-reveal-btn:hover{background:var(--ink2);transform:translateY(-1px)}
+.q-reveal-btn.revealed{background:var(--sage3)}
+
+/* Answer body */
+.q-answer{
+  display:none;border-top:1.5px solid var(--cream3);
+  animation:fadeSlide .3s ease;
+}
+.q-card.revealed .q-answer{display:block}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+.q-answer-inner{padding:22px}
+
+/* Answer sections */
+.ans-section{margin-bottom:18px}
+.ans-label{
+  font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.ans-label::after{content:'';flex:1;height:1px;background:var(--cream3)}
+
+.ans-thinking{
+  background:linear-gradient(135deg,rgba(212,197,240,.15),rgba(184,216,240,.1));
+  border:1.5px solid var(--lav2);border-radius:12px;
+  padding:14px 16px;font-size:13px;color:var(--ink2);line-height:1.75;
+}
+.ans-thinking strong{color:var(--ink);font-weight:700}
+
+.steps-list{list-style:none}
+.steps-list li{
+  display:flex;gap:12px;margin-bottom:10px;font-size:13px;line-height:1.65;
+}
+.step-n{
+  width:24px;height:24px;border-radius:50%;flex-shrink:0;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;font-family:var(--mono);
+  background:var(--ink);color:var(--white);
+}
+.step-t{color:var(--ink2)}.step-t strong{color:var(--ink)}
+
+/* Code block */
+.code-block{
+  background:#1a1625;border-radius:14px;overflow:hidden;
+  box-shadow:0 8px 32px rgba(45,37,53,.2);
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;background:rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.code-lang{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.code-dots{display:flex;gap:5px}
+.code-dot{width:8px;height:8px;border-radius:50%}
+pre{
+  font-family:var(--mono);font-size:12px;line-height:1.9;
+  padding:16px 18px;color:#e8e0f0;margin:0;overflow-x:auto;white-space:pre;
+}
+/* Syntax colors */
+.kw{color:#c792ea}.fn{color:#82aaff}.cm{color:#546e7a;font-style:italic}
+.st{color:#c3e88d}.nm{color:#f78c6c}.ty{color:#ffcb6b}.op{color:#89ddff}
+.hl{background:rgba(130,170,255,.1);border-radius:3px;padding:0 3px}
+
+/* Complexity chips */
+.cpx-row{display:flex;gap:7px;flex-wrap:wrap}
+.cpx-chip{
+  display:flex;align-items:center;gap:6px;
+  background:var(--cream2);border:1.5px solid var(--cream3);
+  border-radius:8px;padding:5px 12px;
+}
+.cpx-label{font-size:10px;color:var(--ink3);font-family:var(--mono)}
+.cpx-val{font-family:var(--mono);font-size:12px;font-weight:700}
+
+/* Edge case box */
+.edge-box{
+  background:rgba(242,196,206,.15);border:1.5px solid var(--rose2);
+  border-radius:10px;padding:12px 14px;
+}
+.edge-item{display:flex;gap:8px;font-size:13px;margin-bottom:7px;line-height:1.6}
+.edge-item:last-child{margin-bottom:0}
+.edge-icon{color:var(--rose3);flex-shrink:0}
+.edge-text{color:var(--ink2)}.edge-text strong{color:var(--rose3)}
+
+/* Trap box */
+.trap-box{
+  background:rgba(245,213,184,.2);border:1.5px solid var(--peach2);
+  border-radius:10px;padding:12px 14px;
+}
+.trap-hdr{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--peach3);margin-bottom:6px;font-family:var(--mono)}
+.trap-body{font-size:13px;color:var(--ink2);line-height:1.7}
+.trap-body strong{color:var(--peach3)}
+
+/* ═══════════════════════════════════════════════
+   DS-SPECIFIC ACCENT COLORS
+═══════════════════════════════════════════════ */
+/* Stack */
+.ds-stack .q-card::before{background:linear-gradient(180deg,var(--rose2),var(--lav2))}
+.ds-stack .q-num{background:rgba(242,196,206,.3);color:var(--rose3);border:1.5px solid var(--rose2)}
+.ds-stack .section-header::after{background:var(--rose3)}
+.ds-stack .section-icon{background:rgba(242,196,206,.3)}
+.ds-stack .step-n{background:var(--rose3)}
+
+/* Queue */
+.ds-queue .q-card::before{background:linear-gradient(180deg,var(--sky2),var(--mint2))}
+.ds-queue .q-num{background:rgba(184,216,240,.3);color:var(--sky3);border:1.5px solid var(--sky2)}
+.ds-queue .section-header::after{background:var(--sky3)}
+.ds-queue .section-icon{background:rgba(184,216,240,.3)}
+.ds-queue .step-n{background:var(--sky3)}
+
+/* Linked List */
+.ds-ll .q-card::before{background:linear-gradient(180deg,var(--lavender),var(--lav2))}
+.ds-ll .q-num{background:rgba(212,197,240,.3);color:var(--lav3);border:1.5px solid var(--lav2)}
+.ds-ll .section-header::after{background:var(--lav3)}
+.ds-ll .section-icon{background:rgba(212,197,240,.3)}
+.ds-ll .step-n{background:var(--lav3)}
+
+/* BST */
+.ds-bst .q-card::before{background:linear-gradient(180deg,var(--sage2),var(--mint2))}
+.ds-bst .q-num{background:rgba(184,216,192,.3);color:var(--sage3);border:1.5px solid var(--sage2)}
+.ds-bst .section-header::after{background:var(--sage3)}
+.ds-bst .section-icon{background:rgba(184,216,192,.3)}
+.ds-bst .step-n{background:var(--sage3)}
+
+/* STL */
+.ds-stl .q-card::before{background:linear-gradient(180deg,var(--peach2),var(--butter2))}
+.ds-stl .q-num{background:rgba(245,213,184,.3);color:var(--peach3);border:1.5px solid var(--peach2)}
+.ds-stl .section-header::after{background:var(--peach3)}
+.ds-stl .section-icon{background:rgba(245,213,184,.3)}
+.ds-stl .step-n{background:var(--peach3)}
+
+/* Mixed */
+.ds-mixed .q-card::before{background:linear-gradient(180deg,var(--lilac2),var(--lav2))}
+.ds-mixed .q-num{background:rgba(224,200,240,.3);color:var(--lilac3);border:1.5px solid var(--lilac2)}
+.ds-mixed .section-header::after{background:var(--lilac3)}
+.ds-mixed .section-icon{background:rgba(224,200,240,.3)}
+.ds-mixed .step-n{background:var(--lilac3)}
+
+/* ═══════════════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════════════ */
+.empty{
+  text-align:center;padding:60px 20px;color:var(--ink3);
+}
+.empty-icon{font-size:48px;margin-bottom:12px}
+.empty-text{font-size:14px}
+
+/* ═══════════════════════════════════════════════
+   FLOATING PROGRESS TOAST
+═══════════════════════════════════════════════ */
+.progress-toast{
+  position:fixed;bottom:28px;right:28px;z-index:1000;
+  background:var(--white);border:1.5px solid var(--cream3);
+  border-radius:16px;padding:14px 18px;box-shadow:0 8px 32px var(--shadow2);
+  display:flex;align-items:center;gap:12px;
+  transition:transform .3s;
+}
+.toast-ring{
+  width:44px;height:44px;flex-shrink:0;position:relative;
+}
+.toast-ring svg{transform:rotate(-90deg)}
+.toast-ring-track{fill:none;stroke:var(--cream3);stroke-width:4}
+.toast-ring-fill{fill:none;stroke:url(#ringGrad);stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoffset .5s ease}
+.toast-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink);
+}
+.toast-text{font-size:12px}
+.toast-main{font-weight:700;color:var(--ink)}
+.toast-sub{color:var(--ink3);font-size:11px}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media(max-width:860px){
+  .sidebar{display:none}
+  .inner{padding:28px 18px 80px}
+  .hero-h1{font-size:32px}
+  .filter-bar{flex-wrap:wrap}
+  .diff-filter{margin-left:0}
+}
+@media(max-width:500px){
+  .q-io{flex-direction:column}
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+.q-card{animation:cardIn .4s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.section{animation:secIn .5s ease both}
+@keyframes secIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* hidden */
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="layout">
+<!-- ════════════════════ SIDEBAR ════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">DSA <span>Exercise</span> Bank</div>
+    <div class="sb-sub">CN4108 · Ain Shams University</div>
+  </div>
+
+  <div class="sb-search">
+    <span class="sb-search-icon">⌕</span>
+    <input type="text" id="searchInput" placeholder="Search questions…" oninput="handleSearch(this.value)">
+  </div>
+
+  <div class="sb-progress">
+    <div class="sb-prog-wrap">
+      <div class="sb-prog-bar"><div class="sb-prog-fill" id="sbFill"></div></div>
+      <div class="sb-prog-text" id="sbText">0 solved</div>
+    </div>
+    <span class="sb-prog-label" id="sbLabel">0%</span>
+  </div>
+
+  <div class="sb-stats" id="sbStats"></div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Filter by Type</div>
+    <a class="nav-item active" href="#" onclick="filterDS('all',this);return false">
+      <span class="nav-dot" style="background:linear-gradient(135deg,var(--rose2),var(--lav2))"></span>
+      All Questions
+      <span class="nav-count" id="cnt-all">0</span>
+    </a>
+    <a class="nav-item" href="#stack" onclick="filterDS('stack',this);return false">
+      <span class="nav-dot" style="background:var(--rose2)"></span>
+      Stack
+      <span class="nav-count" id="cnt-stack">0</span>
+    </a>
+    <a class="nav-item" href="#queue" onclick="filterDS('queue',this);return false">
+      <span class="nav-dot" style="background:var(--sky2)"></span>
+      Queue
+      <span class="nav-count" id="cnt-queue">0</span>
+    </a>
+    <a class="nav-item" href="#ll" onclick="filterDS('ll',this);return false">
+      <span class="nav-dot" style="background:var(--lav2)"></span>
+      Linked List
+      <span class="nav-count" id="cnt-ll">0</span>
+    </a>
+    <a class="nav-item" href="#bst" onclick="filterDS('bst',this);return false">
+      <span class="nav-dot" style="background:var(--sage2)"></span>
+      BST & Trees
+      <span class="nav-count" id="cnt-bst">0</span>
+    </a>
+    <a class="nav-item" href="#stl" onclick="filterDS('stl',this);return false">
+      <span class="nav-dot" style="background:var(--peach2)"></span>
+      STL Patterns
+      <span class="nav-count" id="cnt-stl">0</span>
+    </a>
+    <a class="nav-item" href="#mixed" onclick="filterDS('mixed',this);return false">
+      <span class="nav-dot" style="background:var(--lilac2)"></span>
+      Mixed / Hard
+      <span class="nav-count" id="cnt-mixed">0</span>
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Filter by Difficulty</div>
+    <a class="nav-item" href="#" onclick="filterDiff('easy',this);return false">
+      <span style="font-size:16px">🟢</span> Easy
+      <span class="nav-count" id="cnt-easy">0</span>
+    </a>
+    <a class="nav-item" href="#" onclick="filterDiff('medium',this);return false">
+      <span style="font-size:16px">🔵</span> Medium
+      <span class="nav-count" id="cnt-medium">0</span>
+    </a>
+    <a class="nav-item" href="#" onclick="filterDiff('hard',this);return false">
+      <span style="font-size:16px">🟣</span> Hard
+      <span class="nav-count" id="cnt-hard">0</span>
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Actions</div>
+    <a class="nav-item" href="#" onclick="revealAll();return false">
+      <span style="font-size:16px">👁️</span> Show All Answers
+    </a>
+    <a class="nav-item" href="#" onclick="resetAll();return false">
+      <span style="font-size:16px">🔄</span> Reset Progress
+    </a>
+  </div>
+
+  <div class="sb-footer">
+    Click any question to expand<br>
+    Click "Show Answer" to reveal solution<br>
+    Progress saves automatically
+  </div>
+</aside>
+
+<!-- ════════════════════ MAIN ════════════════════ -->
+<main class="main">
+<div class="inner">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">📚 Complete Practice Collection</div>
+  <h1 class="hero-h1">
+    Master Every<br>
+    <span class="hl-rose">Data Structure</span><br>
+    <span class="hl-lav">Question</span>
+  </h1>
+  <p class="hero-desc">
+    Every exercise from CN4108 practical sessions, past quizzes, and supplementary practice — with hints, detailed solutions, and line-by-line explanations. Sorted easy → hard within each topic.
+  </p>
+  <div class="hero-tags">
+    <span class="hero-tag" style="background:rgba(242,196,206,.3);color:var(--rose3);border-color:var(--rose2)">Stack</span>
+    <span class="hero-tag" style="background:rgba(184,216,240,.3);color:var(--sky3);border-color:var(--sky2)">Queue</span>
+    <span class="hero-tag" style="background:rgba(212,197,240,.3);color:var(--lav3);border-color:var(--lav2)">Linked List</span>
+    <span class="hero-tag" style="background:rgba(184,216,192,.3);color:var(--sage3);border-color:var(--sage2)">BST</span>
+    <span class="hero-tag" style="background:rgba(245,213,184,.3);color:var(--peach3);border-color:var(--peach2)">STL</span>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar">
+    <span class="filter-label">SOURCE</span>
+    <button class="filter-btn active" onclick="filterSource('all',this)">All</button>
+    <button class="filter-btn" onclick="filterSource('practical',this)">Practical</button>
+    <button class="filter-btn" onclick="filterSource('quiz',this)">Quiz</button>
+    <button class="filter-btn" onclick="filterSource('practice',this)">Practice</button>
+    <button class="filter-btn" onclick="filterSource('extra',this)">Extra</button>
+    <div class="diff-filter">
+      <button class="diff-btn" style="background:rgba(184,216,192,.3);color:var(--sage3);border-color:var(--sage2)" onclick="filterDiff2('easy',this)">Easy</button>
+      <button class="diff-btn" style="background:rgba(184,216,240,.3);color:var(--sky3);border-color:var(--sky2)" onclick="filterDiff2('medium',this)">Med</button>
+      <button class="diff-btn" style="background:rgba(212,197,240,.3);color:var(--lav3);border-color:var(--lav2)" onclick="filterDiff2('hard',this)">Hard</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SECTIONS RENDERED BY JS ════ -->
+<div id="sectionsRoot"></div>
+
+<!-- empty state -->
+<div class="empty hidden" id="emptyState">
+  <div class="empty-icon">🔍</div>
+  <div class="empty-text">No questions match your filters.<br>Try adjusting the search or filters.</div>
+</div>
+
+</div><!-- /inner -->
+</main>
+</div><!-- /layout -->
+
+<!-- FLOATING TOAST -->
+<div class="progress-toast" id="progressToast">
+  <div class="toast-ring">
+    <svg viewBox="0 0 44 44" width="44" height="44">
+      <defs>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:var(--rose2)"/>
+          <stop offset="50%" style="stop-color:var(--lav2)"/>
+          <stop offset="100%" style="stop-color:var(--sage2)"/>
+        </linearGradient>
+      </defs>
+      <circle class="toast-ring-track" cx="22" cy="22" r="17.5"/>
+      <circle class="toast-ring-fill" id="toastRing" cx="22" cy="22" r="17.5"/>
+    </svg>
+    <div class="toast-num" id="toastPct">0%</div>
+  </div>
+  <div class="toast-text">
+    <div class="toast-main" id="toastMain">0 / 0 solved</div>
+    <div class="toast-sub">Keep going! 🌸</div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  QUESTION DATA — All from conversation + PDF + extras
+// ══════════════════════════════════════════════════════════════
+const QUESTIONS = [
+
+// ══════════════ STACK ══════════════
+{
+  ds:'stack', diff:'easy', source:'practice',
+  title:'Balanced Parentheses Check',
+  problem:'Write a C++ program using a stack to determine if the input string of parentheses is balanced or not.',
+  input:'(())\n)(\n((()))',
+  output:'Balanced\nNot Balanced\nBalanced',
+  hint:'Push on \'(\', pop on \')\'. If stack is empty when you see \')\' → INVALID. Stack must be empty at end for VALID.',
+  thinking:'A stack tracks unmatched opening brackets. Closing bracket must match the MOST RECENT open — exactly what LIFO gives us.',
+  steps:[
+    {n:'1',t:'For each char: if \'(\' → <strong>push</strong> to stack'},
+    {n:'2',t:'If \')\' and stack empty → <strong>return false</strong> (unmatched close)'},
+    {n:'3',t:'If \')\' and stack not empty → <strong>pop</strong> (matched pair)'},
+    {n:'4',t:'After loop: return <strong>stack.empty()</strong> (true = balanced)'},
+  ],
+  code:`<span class="kw">bool</span> <span class="fn">isBalanced</span>(string s) {
+    stack&lt;<span class="ty">char</span>&gt; st;
+    <span class="kw">for</span> (<span class="ty">char</span> c : s) {
+        <span class="kw">if</span> (c == <span class="st">'('</span>)
+            st.push(c);          <span class="cm">// opening → push</span>
+        <span class="kw">else</span> {
+            <span class="kw">if</span> (st.empty()) <span class="kw">return false</span>; <span class="cm">// no match</span>
+            st.pop();             <span class="cm">// matched!</span>
+        }
+    }
+    <span class="kw">return</span> st.empty();           <span class="cm">// true = all matched</span>
+}`,
+  edges:['Empty string → stack stays empty → return true (valid edge case)','String starting with \')\' → immediately invalid','Odd-length string → can never be balanced'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'stack', diff:'easy', source:'practice',
+  title:'Decimal to Binary Conversion',
+  problem:'Write a C++ program that uses a stack to convert a decimal number to binary. Print its binary representation.',
+  input:'10\n13\n30',
+  output:'1010\n1101\n11110',
+  hint:'Remainders (n%2) are generated LSB-first. A stack reverses them back to MSB-first for correct output.',
+  thinking:'Binary digits come out in reverse order when dividing. A stack naturally reverses them. Push all remainders, then pop = MSB first.',
+  steps:[
+    {n:'1',t:'While n > 0: push <strong>n % 2</strong>, then n = n / 2'},
+    {n:'2',t:'After loop: pop all — gives binary MSB first'},
+    {n:'3',t:'Edge case: n == 0 → output "0" directly'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">decToBin</span>(<span class="ty">int</span> n) {
+    <span class="kw">if</span> (n == <span class="nm">0</span>) { cout &lt;&lt; <span class="nm">0</span>; <span class="kw">return</span>; }
+    stack&lt;<span class="ty">int</span>&gt; st;
+    <span class="kw">while</span> (n &gt; <span class="nm">0</span>) {
+        st.push(n % <span class="nm">2</span>);    <span class="cm">// remainder is next bit</span>
+        n /= <span class="nm">2</span>;
+    }
+    <span class="kw">while</span> (!st.empty()) {
+        cout &lt;&lt; st.top(); st.pop();
+    }
+    cout &lt;&lt; endl;
+}`,
+  edges:['Input 0 → output "0" (loop never runs)','Input 1 → output "1"'],
+  complexity:{time:'O(log n)',space:'O(log n)'}
+},
+
+{
+  ds:'stack', diff:'easy', source:'quiz',
+  title:'isPalindrome Using Stack + Queue',
+  problem:'Implement isPalindrome(string s) using STL stack and queue. Return true if the string reads the same forwards and backwards.',
+  input:'MUM\nHello\nmeem',
+  output:'Palindrome\nNot Palindrome\nPalindrome',
+  hint:'Stack reverses order. Queue preserves order. Compare them character by character.',
+  thinking:'Push all chars to stack AND queue. Stack gives chars in reverse, queue gives in forward order. If they match at every step → palindrome.',
+  steps:[
+    {n:'1',t:'Push every char to both <strong>stack</strong> and <strong>queue</strong>'},
+    {n:'2',t:'Loop: if stack.top() ≠ queue.front() → <strong>return false</strong>'},
+    {n:'3',t:'Pop stack, pop queue. Repeat.'},
+    {n:'4',t:'If loop completes → <strong>return true</strong>'},
+  ],
+  code:`<span class="kw">bool</span> <span class="fn">isPalindrome</span>(string s) {
+    stack&lt;<span class="ty">char</span>&gt; st;
+    queue&lt;<span class="ty">char</span>&gt; qu;
+    <span class="kw">for</span> (<span class="ty">char</span> c : s) { st.push(c); qu.push(c); }
+    <span class="kw">while</span> (!st.empty()) {
+        <span class="kw">if</span> (st.top() != qu.front()) <span class="kw">return false</span>;
+        st.pop(); qu.pop();
+    }
+    <span class="kw">return true</span>;
+}`,
+  edges:['Single character → always palindrome','Empty string → technically palindrome'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'stack', diff:'easy', source:'practice',
+  title:'Undo Operation Simulation (Text Editor)',
+  problem:'Simulate a text editor with undo. User inputs characters and \'1\' to undo the last character. Print the final text.',
+  input:'a b c 1 1 d e 1',
+  output:'a d',
+  hint:'Treat the text as a stack. Character → push. \'1\' → pop (undo last char).',
+  thinking:'A stack naturally represents "history". The most recently added character is at the top — exactly what undo needs to remove.',
+  steps:[
+    {n:'1',t:'For each token: if \'1\' and stack not empty → <strong>pop</strong>'},
+    {n:'2',t:'Otherwise → <strong>push</strong> the character'},
+    {n:'3',t:'Collect result: pop everything into string, then <strong>reverse</strong> it'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">textEditor</span>(string input) {
+    stack&lt;<span class="ty">char</span>&gt; st;
+    <span class="kw">for</span> (<span class="ty">char</span> c : input) {
+        <span class="kw">if</span> (c == <span class="st">'1'</span>) {
+            <span class="kw">if</span> (!st.empty()) st.pop();  <span class="cm">// undo</span>
+        } <span class="kw">else if</span> (c != <span class="st">' '</span>) {
+            st.push(c);               <span class="cm">// type</span>
+        }
+    }
+    string result = <span class="st">""</span>;
+    <span class="kw">while</span> (!st.empty()) {
+        result = st.top() + result;   <span class="cm">// prepend = reverse</span>
+        st.pop();
+    }
+    cout &lt;&lt; result;
+}`,
+  edges:['Undo on empty → ignore','Multiple undos in a row → each removes one char'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'stack', diff:'medium', source:'practice',
+  title:'Backspace String Compare (#)',
+  problem:'Given two strings where \'#\' means backspace, determine if the final visible strings are identical.',
+  input:'ab#c vs ad#c\nabb#c vs adb#c',
+  output:'Identical\nDifferent',
+  hint:'Process each string with a stack separately. \'#\' pops. Compare the two resulting stacks at the end.',
+  thinking:'Each string becomes a stack after applying backspaces. Two stacks are identical if they have the same size and elements in the same order.',
+  steps:[
+    {n:'1',t:'Write <strong>process(s)</strong>: for each char, if \'#\' pop (if non-empty), else push'},
+    {n:'2',t:'Call process on both strings → get two stacks'},
+    {n:'3',t:'Compare stacks using <strong>==</strong> operator (STL supports this)'},
+  ],
+  code:`stack&lt;<span class="ty">char</span>&gt; <span class="fn">process</span>(string s) {
+    stack&lt;<span class="ty">char</span>&gt; st;
+    <span class="kw">for</span> (<span class="ty">char</span> c : s) {
+        <span class="kw">if</span> (c == <span class="st">'#'</span>) { <span class="kw">if</span> (!st.empty()) st.pop(); }
+        <span class="kw">else</span> st.push(c);
+    }
+    <span class="kw">return</span> st;
+}
+<span class="kw">bool</span> <span class="fn">backspaceCompare</span>(string s1, string s2) {
+    <span class="kw">return</span> process(s1) == process(s2);
+}`,
+  edges:['String with only \'#\' chars → empty stack → compare with other','Multiple consecutive \'#\' → each removes one char'],
+  complexity:{time:'O(n+m)',space:'O(n+m)'}
+},
+
+{
+  ds:'stack', diff:'medium', source:'practice',
+  title:'Remove Adjacent Duplicate Characters',
+  problem:'Remove adjacent duplicate characters repeatedly until no adjacent duplicates remain. Print the final string.',
+  input:'abbcdde\naabb',
+  output:'ace\n(empty)',
+  hint:'Walk the string. Before pushing, check if current char == stack top. If yes → they cancel (pop instead of push).',
+  thinking:'The stack acts like the "current cleaned string". When two same chars meet at the boundary (top of stack and new char), they annihilate each other.',
+  steps:[
+    {n:'1',t:'For each char c: if stack not empty AND top == c → <strong>pop</strong> (cancel both)'},
+    {n:'2',t:'Otherwise → <strong>push c</strong>'},
+    {n:'3',t:'After loop: pop all into string and <strong>reverse</strong> (stack order is reversed)'},
+  ],
+  code:`string <span class="fn">removeAdjDup</span>(string s) {
+    stack&lt;<span class="ty">char</span>&gt; st;
+    <span class="kw">for</span> (<span class="ty">char</span> c : s) {
+        <span class="kw">if</span> (!st.empty() && st.top() == c)
+            st.pop();   <span class="cm">// adjacent pair → cancel</span>
+        <span class="kw">else</span>
+            st.push(c);
+    }
+    string res = <span class="st">""</span>;
+    <span class="kw">while</span> (!st.empty()) { res = st.top() + res; st.pop(); }
+    <span class="kw">return</span> res;
+}
+<span class="cm">// "abbcdde" → a[bb]c[dd]e → ace</span>`,
+  edges:['All same chars → empty result','Cascading: "abba" → a[bb]a → [aa] → empty'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'stack', diff:'medium', source:'quiz',
+  title:'Nested Rooms Validation (ENTER/EXIT)',
+  problem:'A man moves through nested rooms. ENTER X adds a room, EXIT X must match the most recently entered room. Determine VALID or INVALID.',
+  input:'ENTER A, ENTER B, EXIT B, EXIT A → VALID\nENTER A, ENTER B, EXIT A, EXIT B → INVALID\nENTER A, EXIT A, ENTER B → INVALID',
+  output:'VALID\nINVALID\nINVALID',
+  hint:'Push room name on ENTER. On EXIT: if top matches → pop. If mismatch or empty → INVALID. Stack must be empty at end.',
+  thinking:'Rooms must be exited in reverse entry order — LIFO. Exactly like parentheses matching, but with room names instead of brackets.',
+  steps:[
+    {n:'1',t:'For ENTER room: <strong>push</strong> room name to stack'},
+    {n:'2',t:'For EXIT room: if stack empty OR top ≠ room → <strong>INVALID</strong>'},
+    {n:'3',t:'For EXIT room (valid): <strong>pop</strong>'},
+    {n:'4',t:'After all ops: if stack empty → VALID, else → INVALID (unclosed rooms)'},
+  ],
+  code:`string <span class="fn">validateRooms</span>(vector&lt;pair&lt;string,string&gt;&gt; ops) {
+    stack&lt;string&gt; rooms;
+    <span class="kw">for</span> (<span class="kw">auto</span>&[op, room] : ops) {
+        <span class="kw">if</span> (op == <span class="st">"ENTER"</span>) {
+            rooms.push(room);
+        } <span class="kw">else</span> { <span class="cm">// EXIT</span>
+            <span class="kw">if</span> (rooms.empty() || rooms.top() != room)
+                <span class="kw">return</span> <span class="st">"INVALID"</span>;
+            rooms.pop();
+        }
+    }
+    <span class="kw">return</span> rooms.empty() ? <span class="st">"VALID"</span> : <span class="st">"INVALID"</span>;
+}`,
+  edges:['EXIT before any ENTER → stack empty → INVALID','Entering rooms but never exiting → stack non-empty → INVALID'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'stack', diff:'medium', source:'quiz',
+  title:'Browser Navigation (VISIT/BACK)',
+  problem:'Implement a browser with VISIT url (push to history) and BACK (go to previous page). Print "No pages left" if can\'t go back.',
+  input:'VISIT google.com → Current: google.com\nVISIT openai.com → Current: openai.com\nBACK → Current: google.com\nBACK → No pages left',
+  output:'Current Page: google.com\nCurrent Page: openai.com\nCurrent Page: google.com\nNo pages left',
+  hint:'Stack holds history. VISIT pushes. BACK pops the top (current) and shows the new top — BUT don\'t pop if only 1 page left.',
+  thinking:'Stack top = current page. BACK removes current and shows previous. If only 1 entry, you\'re already at the first page — can\'t go further back.',
+  steps:[
+    {n:'1',t:'VISIT url → <strong>push(url)</strong>, print url as current page'},
+    {n:'2',t:'BACK → if stack.size() ≤ 1: print "No pages left"'},
+    {n:'3',t:'BACK (valid) → <strong>pop()</strong> current page, then print <strong>top()</strong> as current'},
+    {n:'4',t:'EXIT → break loop'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">browserNavigation</span>() {
+    stack&lt;string&gt; history;
+    string cmd;
+    <span class="kw">while</span> (cin &gt;&gt; cmd && cmd != <span class="st">"EXIT"</span>) {
+        <span class="kw">if</span> (cmd == <span class="st">"VISIT"</span>) {
+            string url; cin &gt;&gt; url;
+            history.push(url);
+            cout &lt;&lt; <span class="st">"Current Page: "</span> &lt;&lt; url &lt;&lt; endl;
+        } <span class="kw">else if</span> (cmd == <span class="st">"BACK"</span>) {
+            <span class="kw">if</span> (history.size() &lt;= <span class="nm">1</span>)
+                cout &lt;&lt; <span class="st">"No pages left"</span> &lt;&lt; endl;
+            <span class="kw">else</span> {
+                history.pop();  <span class="cm">// remove current</span>
+                cout &lt;&lt; <span class="st">"Current Page: "</span> &lt;&lt; history.top() &lt;&lt; endl;
+            }
+        }
+    }
+}`,
+  edges:['BACK with empty stack → "No pages left"','Multiple BACKs to go back further than first page → always "No pages left"'],
+  complexity:{time:'O(1) per op',space:'O(n)'}
+},
+
+{
+  ds:'stack', diff:'hard', source:'practical',
+  title:'Demote: Swap Element One Step Down in Stack',
+  problem:'Given a stack and a value X, move X one position downward (swap it with the element directly below it). Use only stacks.',
+  input:'Stack: [5,3,1,4] (top=5), demote(1)\nExpected: [5,3,4,1] (1 moved one step down)',
+  output:'Stack after demote: 5 3 4 1 (top to bottom)',
+  hint:'Use a second temp stack. Pop down to X, then swap X with the element below it. Restore everything from temp.',
+  thinking:'You need to reach element X without disturbing the elements above it. Use temp stack as a buffer. Once you find X, the element below it is the one to swap.',
+  steps:[
+    {n:'1',t:'Pop elements from original into <strong>temp</strong> until original.top() == X'},
+    {n:'2',t:'Pop X from original → save as <strong>x_val</strong>'},
+    {n:'3',t:'Peek at original.top() → save as <strong>below</strong>, then pop it'},
+    {n:'4',t:'Push x_val (X goes where below was), then push below (below goes where X was)'},
+    {n:'5',t:'Restore temp back to original stack'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">demote</span>(stack&lt;<span class="ty">int</span>&gt;& st, <span class="ty">int</span> x) {
+    stack&lt;<span class="ty">int</span>&gt; temp;
+    <span class="cm">// step 1: expose X</span>
+    <span class="kw">while</span> (st.top() != x) {
+        temp.push(st.top()); st.pop();
+    }
+    st.pop();  <span class="cm">// remove X</span>
+    <span class="ty">int</span> below = st.top(); st.pop(); <span class="cm">// element below X</span>
+    <span class="cm">// step 2: swap</span>
+    st.push(x);      <span class="cm">// X goes deeper</span>
+    st.push(below);  <span class="cm">// below goes above X</span>
+    <span class="cm">// step 3: restore</span>
+    <span class="kw">while</span> (!temp.empty()) { st.push(temp.top()); temp.pop(); }
+}`,
+  edges:['X at bottom → no element below → undefined behavior (add check)','X at top → temp stays empty, swap still works correctly'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'stack', diff:'hard', source:'extra',
+  title:'Sort a Stack Using Only One Extra Stack',
+  problem:'Sort a stack so the smallest element is on top, using only one additional stack (no arrays or other structures).',
+  input:'Stack (top→bottom): 3 1 4 2\nExpected sorted (top→bottom): 1 2 3 4',
+  output:'Sorted stack top→bottom: 1 2 3 4',
+  hint:'Think of temp as an already-sorted container. For each element from original, find its correct position in temp by temporarily moving things back.',
+  thinking:'Maintain the invariant: temp is always sorted (smallest on top). When inserting a new element, temporarily move larger elements back to original to make room.',
+  steps:[
+    {n:'1',t:'Pop element <strong>curr</strong> from original'},
+    {n:'2',t:'While temp not empty AND temp.top() > curr: <strong>move temp.top() back to original</strong>'},
+    {n:'3',t:'Push curr to temp (now in correct sorted position)'},
+    {n:'4',t:'Repeat until original is empty. temp is the sorted result.'},
+  ],
+  code:`stack&lt;<span class="ty">int</span>&gt; <span class="fn">sortStack</span>(stack&lt;<span class="ty">int</span>&gt; st) {
+    stack&lt;<span class="ty">int</span>&gt; temp;
+    <span class="kw">while</span> (!st.empty()) {
+        <span class="ty">int</span> curr = st.top(); st.pop();
+        <span class="cm">// move larger elements back</span>
+        <span class="kw">while</span> (!temp.empty() && temp.top() &gt; curr) {
+            st.push(temp.top()); temp.pop();
+        }
+        temp.push(curr); <span class="cm">// insert in sorted position</span>
+    }
+    <span class="kw">return</span> temp; <span class="cm">// smallest on top</span>
+}`,
+  edges:['Already sorted stack → O(n) (no elements move back)','Reverse sorted → O(n²) worst case (every element causes full shift)'],
+  complexity:{time:'O(n²) worst',space:'O(n)'}
+},
+
+// ══════════════ QUEUE ══════════════
+{
+  ds:'queue', diff:'easy', source:'quiz',
+  title:'Traffic Signal Queue Simulation',
+  problem:'Simulate traffic: non-signal chars are vehicles (enqueue). \'r\'=red (no move), \'g\'=green (dequeue up to 3), \'y\'=yellow (dequeue 1). Print remaining vehicles.',
+  input:'a b c d g e y f r',
+  output:'e f',
+  hint:'First separate vehicles from signals. Non-r/g/y chars → enqueue. Signals control how many to dequeue.',
+  thinking:'Two kinds of input: vehicles (join queue) and signals (cause dequeues). Process in order. r does nothing to queue. g removes up to 3. y removes up to 1.',
+  steps:[
+    {n:'1',t:'For each char: if r → skip. If g → dequeue up to 3. If y → dequeue 1. Else → enqueue.'},
+    {n:'2',t:'After all input: print remaining queue front-to-back'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">trafficSignal</span>(string input) {
+    queue&lt;<span class="ty">char</span>&gt; q;
+    <span class="kw">for</span> (<span class="ty">char</span> c : input) {
+        <span class="kw">if</span> (c == <span class="st">'r'</span>) <span class="kw">continue</span>;          <span class="cm">// red: nothing</span>
+        <span class="kw">else if</span> (c == <span class="st">'g'</span>) {              <span class="cm">// green: up to 3</span>
+            <span class="kw">int</span> cnt = <span class="nm">0</span>;
+            <span class="kw">while</span> (!q.empty() && cnt &lt; <span class="nm">3</span>) { q.pop(); cnt++; }
+        }
+        <span class="kw">else if</span> (c == <span class="st">'y'</span>) {             <span class="cm">// yellow: up to 1</span>
+            <span class="kw">if</span> (!q.empty()) q.pop();
+        }
+        <span class="kw">else</span> q.push(c);                  <span class="cm">// vehicle: enqueue</span>
+    }
+    <span class="kw">while</span> (!q.empty()) {
+        cout &lt;&lt; q.front() &lt;&lt; <span class="st">" "</span>; q.pop();
+    }
+}`,
+  edges:['\'g\' on empty queue → try to pop 3 but stop when empty','Multiple signals in a row → apply each'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'queue', diff:'easy', source:'practice',
+  title:'Queue replace(q, c, r) — Conditional Replacement',
+  problem:'Write replace(q, c, r): values > c become c; values equal to c become r; others unchanged. Return modified queue.',
+  input:'c=10, r=1\nQueue: 2 11 3 15 10 4',
+  output:'2 10 3 10 1 4',
+  hint:'Three conditions: > c → push c. == c → push r. < c → push as-is. Just loop through the queue.',
+  thinking:'This is a linear transform. Pop each element, classify it with if/else, push result to new queue. The queue order is preserved.',
+  steps:[
+    {n:'1',t:'Create result queue. Pop each element from q.'},
+    {n:'2',t:'If val > c → push <strong>c</strong> to result'},
+    {n:'3',t:'Else if val == c → push <strong>r</strong> to result'},
+    {n:'4',t:'Else → push <strong>val</strong> unchanged. Return result.'},
+  ],
+  code:`queue&lt;<span class="ty">int</span>&gt; <span class="fn">replace</span>(queue&lt;<span class="ty">int</span>&gt; q, <span class="ty">int</span> c, <span class="ty">int</span> r) {
+    queue&lt;<span class="ty">int</span>&gt; result;
+    <span class="kw">while</span> (!q.empty()) {
+        <span class="ty">int</span> val = q.front(); q.pop();
+        <span class="kw">if</span>      (val &gt; c)  result.push(c);  <span class="cm">// cap it</span>
+        <span class="kw">else if</span> (val == c) result.push(r);  <span class="cm">// replace</span>
+        <span class="kw">else</span>               result.push(val); <span class="cm">// keep</span>
+    }
+    <span class="kw">return</span> result;
+}`,
+  edges:['All elements < c → all unchanged','c appears multiple times → each gets replaced with r'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'queue', diff:'medium', source:'quiz',
+  title:'Inventory(Q) — Filter & Transform Queue',
+  problem:'Process an inventory queue: odd values are defective (remove). Even values < 20 are low-priority (replace with 0). Others unchanged. Return final queue.',
+  input:'15 8 22 3 6',
+  output:'0 22 0',
+  hint:'Three cases: odd → skip. Even AND < 20 → push 0. Even AND >= 20 → push as-is.',
+  thinking:'One pass through the queue. For each element, apply the 3-way classification. The conditions are: odd first (check parity), then size. Non-odd elements go into result.',
+  steps:[
+    {n:'1',t:'Pop each element val from Q.'},
+    {n:'2',t:'If val % 2 != 0 → <strong>continue</strong> (skip odd)'},
+    {n:'3',t:'Else if val % 2 == 0 AND val < 20 → push <strong>0</strong>'},
+    {n:'4',t:'Else (even AND >= 20) → push <strong>val</strong>. Return result queue.'},
+  ],
+  code:`queue&lt;<span class="ty">int</span>&gt; <span class="fn">Inventory</span>(queue&lt;<span class="ty">int</span>&gt; Q) {
+    queue&lt;<span class="ty">int</span>&gt; result;
+    <span class="kw">while</span> (!Q.empty()) {
+        <span class="ty">int</span> val = Q.front(); Q.pop();
+        <span class="kw">if</span> (val % <span class="nm">2</span> != <span class="nm">0</span>) <span class="kw">continue</span>;  <span class="cm">// odd → defective, skip</span>
+        <span class="kw">else if</span> (val &lt; <span class="nm">20</span>) result.push(<span class="nm">0</span>); <span class="cm">// even < 20 → placeholder</span>
+        <span class="kw">else</span> result.push(val);           <span class="cm">// even >= 20 → keep</span>
+    }
+    <span class="kw">return</span> result;
+}
+<span class="cm">// 15 (odd→skip), 8 (even<20→0), 22 (even≥20→keep),
+// 3 (odd→skip), 6 (even<20→0)  →  0 22 0</span>`,
+  edges:['All odd → empty result queue','Value exactly 20 → keep (20 is NOT < 20)'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'queue', diff:'medium', source:'quiz',
+  title:'processRequests — Even IDs First (FIFO within groups)',
+  problem:'Customer support queue has requests with IDs. Process even IDs first (FIFO), then odd IDs (FIFO). Print order of processing.',
+  input:'101 John, 102 Ahmed, 103 Bob, 104 Omar, 105 Rose',
+  output:'102 Ahmed\n104 Omar\n101 John\n103 Bob\n105 Rose',
+  hint:'Two queues: one for evens, one for odds. Route by id%2. Drain evens completely first, then odds.',
+  thinking:'Original FIFO order must be preserved WITHIN each group. Two separate queues each maintain their own FIFO. Drain the higher-priority group first.',
+  steps:[
+    {n:'1',t:'Create evens queue and odds queue'},
+    {n:'2',t:'Loop through requests: if id%2==0 → push to <strong>evens</strong>, else → push to <strong>odds</strong>'},
+    {n:'3',t:'Drain <strong>evens</strong> completely (print each, pop)'},
+    {n:'4',t:'Drain <strong>odds</strong> completely (print each, pop)'},
+  ],
+  code:`<span class="kw">struct</span> CustomerRequest { <span class="ty">int</span> id; string name; };
+
+<span class="kw">void</span> <span class="fn">processRequests</span>(queue&lt;CustomerRequest&gt; requests) {
+    queue&lt;CustomerRequest&gt; evens, odds;
+    <span class="kw">while</span> (!requests.empty()) {
+        <span class="kw">auto</span> r = requests.front(); requests.pop();
+        (r.id % <span class="nm">2</span> == <span class="nm">0</span> ? evens : odds).push(r);
+    }
+    <span class="kw">auto</span> drain = [](queue&lt;CustomerRequest&gt;& q) {
+        <span class="kw">while</span> (!q.empty()) {
+            cout &lt;&lt; q.front().id &lt;&lt; <span class="st">" "</span> &lt;&lt; q.front().name &lt;&lt; endl;
+            q.pop();
+        }
+    };
+    drain(evens); drain(odds);
+}`,
+  edges:['All even IDs → odds queue stays empty, drain does nothing','All odd IDs → evens queue empty → only odds printed'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'queue', diff:'medium', source:'practical',
+  title:'processMessages — Most Active User',
+  problem:'Read n (username, message) pairs in order. Print each username\'s message count. Then print the most active user.',
+  input:'5 messages: ali hi, sara hello, ali how_are_you, sara fine, ali bye',
+  output:'ali→ 3\nsara→ 2\nMost active user:\nali',
+  hint:'Use a queue to preserve order, and a map to count messages per user. Find max in map for most active.',
+  thinking:'Queue preserves arrival order (for output). Map counts occurrences of each username. max_element on map finds the user with most messages.',
+  steps:[
+    {n:'1',t:'Read n pairs into queue AND increment map[username]'},
+    {n:'2',t:'Print each map entry: username → count'},
+    {n:'3',t:'Find max in map using max_element with lambda comparing .second'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">processMessages</span>(<span class="ty">int</span> n) {
+    queue&lt;pair&lt;string,string&gt;&gt; q;
+    map&lt;string,<span class="ty">int</span>&gt; count;
+    <span class="kw">for</span> (<span class="ty">int</span> i=<span class="nm">0</span>; i&lt;n; i++) {
+        string user, msg; cin &gt;&gt; user &gt;&gt; msg;
+        q.push({user, msg}); count[user]++;
+    }
+    <span class="kw">for</span> (<span class="kw">auto</span>&[u,c] : count)
+        cout &lt;&lt; u &lt;&lt; <span class="st">"-> "</span> &lt;&lt; c &lt;&lt; endl;
+    string most = max_element(count.begin(), count.end(),
+        [](<span class="kw">auto</span>& a, <span class="kw">auto</span>& b){ <span class="kw">return</span> a.second &lt; b.second; })-&gt;first;
+    cout &lt;&lt; <span class="st">"Most active user:\n"</span> &lt;&lt; most;
+}`,
+  edges:['Tie for most active → max_element returns first found (alphabetical)','Single user → they are most active'],
+  complexity:{time:'O(n log n)',space:'O(n)'}
+},
+
+{
+  ds:'queue', diff:'medium', source:'quiz',
+  title:'Hospital Emergency Room Prioritization',
+  problem:'Patients have priority 1, 2, or 3. Process highest priority first. Within same priority, FIFO. Only 5 emergency rooms. Print remaining after 5 rooms filled.',
+  input:'3 2 1 3 2 1 1',
+  output:'3 3',
+  hint:'Use 3 queues (one per priority). Fill rooms by draining P1 first, then P2, then P3. Print what\'s left.',
+  thinking:'This is a multi-level priority queue built from 3 separate FIFO queues. Serve all P1, then all P2, then P3. Stop after 5 total served. Print remainder.',
+  steps:[
+    {n:'1',t:'Route each patient to queue by priority (p1, p2, p3)'},
+    {n:'2',t:'Drain p1 until empty (count served), cap at 5 total'},
+    {n:'3',t:'Then drain p2 (cap still applies), then p3'},
+    {n:'4',t:'Print remaining patients from all queues in priority order'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">hospitalER</span>(vector&lt;<span class="ty">int</span>&gt; patients) {
+    queue&lt;<span class="ty">int</span>&gt; p1, p2, p3;
+    <span class="kw">for</span> (<span class="ty">int</span> p : patients) {
+        <span class="kw">if</span>(p==<span class="nm">1</span>) p1.push(p);
+        <span class="kw">else if</span>(p==<span class="nm">2</span>) p2.push(p);
+        <span class="kw">else</span> p3.push(p);
+    }
+    <span class="ty">int</span> rooms = <span class="nm">5</span>;
+    <span class="kw">auto</span> serve = [&](queue&lt;<span class="ty">int</span>&gt;& q) {
+        <span class="kw">while</span> (!q.empty() && rooms &gt; <span class="nm">0</span>) { q.pop(); rooms--; }
+    };
+    serve(p1); serve(p2); serve(p3);
+    <span class="cm">// print remaining</span>
+    <span class="kw">auto</span> print = [](queue&lt;<span class="ty">int</span>&gt;& q) {
+        <span class="kw">while</span> (!q.empty()) { cout &lt;&lt; q.front() &lt;&lt; <span class="st">" "</span>; q.pop(); }
+    };
+    print(p1); print(p2); print(p3);
+}`,
+  edges:['Fewer than 5 total patients → all served, nothing to print','All priority 1 → serve first 5, rest wait'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'queue', diff:'hard', source:'extra',
+  title:'Queue Using Two Stacks',
+  problem:'Implement a Queue class using only two stacks (no other data structures). Support enqueue, dequeue, and front operations.',
+  input:'enqueue(1), enqueue(2), enqueue(3), dequeue() → 1, front() → 2, dequeue() → 2',
+  output:'dequeue: 1\nfront: 2\ndequeue: 2',
+  hint:'inbox stack receives pushes. When outbox is empty, dump all of inbox into outbox — the reversal creates FIFO order.',
+  thinking:'Two reversals = original order. inbox→outbox reverses once (LIFO→FIFO). Outbox serves in FIFO. Key: only dump inbox→outbox when outbox is empty (amortized O(1)).',
+  steps:[
+    {n:'1',t:'enqueue(x): always push to <strong>inbox</strong>'},
+    {n:'2',t:'dequeue(): if outbox empty → dump ALL of inbox into outbox. Pop from outbox.'},
+    {n:'3',t:'front(): same logic as dequeue but just peek (don\'t pop)'},
+    {n:'4',t:'The double reversal restores FIFO order.'},
+  ],
+  code:`<span class="kw">class</span> MyQueue {
+    stack&lt;<span class="ty">int</span>&gt; inbox, outbox;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">enqueue</span>(<span class="ty">int</span> x) { inbox.push(x); }
+
+    <span class="ty">int</span> <span class="fn">dequeue</span>() {
+        <span class="kw">if</span> (outbox.empty())
+            <span class="kw">while</span> (!inbox.empty()) {
+                outbox.push(inbox.top()); inbox.pop();
+            }
+        <span class="ty">int</span> val = outbox.top(); outbox.pop();
+        <span class="kw">return</span> val;
+    }
+
+    <span class="ty">int</span> <span class="fn">front</span>() {
+        <span class="kw">if</span> (outbox.empty())
+            <span class="kw">while</span> (!inbox.empty()) {
+                outbox.push(inbox.top()); inbox.pop();
+            }
+        <span class="kw">return</span> outbox.top();
+    }
+
+    <span class="ty">bool</span> <span class="fn">empty</span>() { <span class="kw">return</span> inbox.empty() && outbox.empty(); }
+};`,
+  edges:['Never dump while outbox still has elements (wastes efficiency)','Each element moves at most twice → amortized O(1)'],
+  complexity:{time:'O(1) amortized',space:'O(n)'}
+},
+
+// ══════════════ LINKED LIST ══════════════
+{
+  ds:'ll', diff:'easy', source:'practical',
+  title:'IsSorted — Check if List is Ascending',
+  problem:'Add a function IsSorted() to the LinkedList class. Return true if all values are in ascending order, false otherwise.',
+  input:'1→2→3→4→5 → true\n1→3→2→4→5 → false',
+  output:'true\nfalse',
+  hint:'Walk the list comparing each node with the NEXT node. If any node is greater than its neighbor → not sorted.',
+  thinking:'Only one pass needed. Compare adjacent pairs. If the current node\'s value exceeds the next, sorted order is broken.',
+  steps:[
+    {n:'1',t:'Walk while temp != NULL AND temp→next != NULL'},
+    {n:'2',t:'If temp→data > temp→next→data → return <strong>false</strong>'},
+    {n:'3',t:'Advance: temp = temp→next'},
+    {n:'4',t:'Return <strong>true</strong> if loop completes without violation'},
+  ],
+  code:`<span class="kw">bool</span> <span class="fn">IsSorted</span>() {
+    Node* temp = head;
+    <span class="kw">while</span> (temp != <span class="kw">nullptr</span> && temp-&gt;next != <span class="kw">nullptr</span>) {
+        <span class="kw">if</span> (temp-&gt;data &gt; temp-&gt;next-&gt;data)
+            <span class="kw">return false</span>;   <span class="cm">// pair out of order</span>
+        temp = temp-&gt;next;
+    }
+    <span class="kw">return true</span>;           <span class="cm">// all pairs in order</span>
+}`,
+  edges:['Empty list → loop doesn\'t run → returns true','Single node → no next → returns true'],
+  complexity:{time:'O(n)',space:'O(1)'}
+},
+
+{
+  ds:'ll', diff:'easy', source:'practical',
+  title:'isPalindrome — LinkedList Palindrome Check',
+  problem:'Add bool isPalindrome() to the LinkedList class. Return true if sequence forms a palindrome. Return false if list is empty.',
+  input:'1→2→3→2→1 → true\n1→2→3 → false',
+  output:'true\nfalse',
+  hint:'Use a stack. Push all values, then traverse again comparing each node with stack.top(). Stack gives values in reverse order.',
+  thinking:'Pushing all values to a stack then comparing forward-traversal with stack pops is equivalent to comparing the list with its reverse. Both go element by element.',
+  steps:[
+    {n:'1',t:'If head == NULL → return <strong>false</strong>'},
+    {n:'2',t:'Pass 1: push every node\'s data to stack'},
+    {n:'3',t:'Pass 2: walk list again. If data ≠ stack.top() → return <strong>false</strong>. Pop after each comparison.'},
+    {n:'4',t:'If loop completes → return <strong>true</strong>'},
+  ],
+  code:`<span class="kw">bool</span> <span class="fn">isPalindrome</span>() {
+    <span class="kw">if</span> (!head) <span class="kw">return false</span>;     <span class="cm">// empty list</span>
+    stack&lt;<span class="ty">int</span>&gt; st;
+    Node* temp = head;
+    <span class="kw">while</span> (temp) { st.push(temp-&gt;data); temp = temp-&gt;next; }
+    temp = head;
+    <span class="kw">while</span> (temp) {
+        <span class="kw">if</span> (temp-&gt;data != st.top()) <span class="kw">return false</span>;
+        st.pop();
+        temp = temp-&gt;next;
+    }
+    <span class="kw">return true</span>;
+}`,
+  edges:['Single node → stack has one element, compare with itself → true','All same values → always true (e.g., 3→3→3)'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'ll', diff:'medium', source:'practical',
+  title:'Print Unique Elements (Appear Exactly Once)',
+  problem:'Write a function that prints only elements appearing exactly once in the list. If none exist, print -1. Preserve original order.',
+  input:'1→2→3→4→4→3 → Output: 1→2\n5→5→7→7 → Output: -1\n2→3→1→4 → Output: 2→3→1→4',
+  output:'1->2\n-1\n2->3->1->4',
+  hint:'Two passes: first count frequency of every value (map), then walk list printing only those with frequency == 1.',
+  thinking:'Frequency map in one pass. Then walk list again (to preserve original order) and print only freq==1 values. If nothing was printed, output -1.',
+  steps:[
+    {n:'1',t:'Pass 1: build freq map — map[data]++ for every node'},
+    {n:'2',t:'Pass 2: walk list. If freq[data] == 1 → print it'},
+    {n:'3',t:'Track if anything was printed using a <strong>bool found</strong>'},
+    {n:'4',t:'If !found after loop → print <strong>-1</strong>'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">printUnique</span>() {
+    map&lt;<span class="ty">int</span>,<span class="ty">int</span>&gt; freq;
+    Node* temp = head;
+    <span class="kw">while</span> (temp) { freq[temp-&gt;data]++; temp = temp-&gt;next; }
+    temp = head;
+    <span class="ty">bool</span> found = <span class="kw">false</span>;
+    <span class="kw">while</span> (temp) {
+        <span class="kw">if</span> (freq[temp-&gt;data] == <span class="nm">1</span>) {
+            <span class="kw">if</span> (found) cout &lt;&lt; <span class="st">"->"</span>;
+            cout &lt;&lt; temp-&gt;data;
+            found = <span class="kw">true</span>;
+        }
+        temp = temp-&gt;next;
+    }
+    <span class="kw">if</span> (!found) cout &lt;&lt; <span class="st">"-1"</span>;
+    cout &lt;&lt; endl;
+}`,
+  edges:['All duplicates → found stays false → print -1','Order must be original list order, not sorted'],
+  complexity:{time:'O(n log n)',space:'O(n)'}
+},
+
+{
+  ds:'ll', diff:'medium', source:'practical',
+  title:'Reverse a Linked List (In-Place, 3 Pointers)',
+  problem:'Add a reverse() function to the LinkedList class. Reverse the order of all nodes in-place. Update both head and tail.',
+  input:'1→2→3→4→5 → Reversed: 5→4→3→2→1',
+  output:'5 4 3 2 1',
+  hint:'Three pointers: prev, curr, next. At each step: save next, reverse curr\'s pointer, advance both prev and curr.',
+  thinking:'Unlinking and relinking one node at a time. Prev starts at NULL (the new tail\'s next). curr becomes the new head at the end. The old head becomes the new tail.',
+  steps:[
+    {n:'1',t:'prev = nullptr, curr = head. Set tail = head (old head = new tail).'},
+    {n:'2',t:'Save next = curr→next. Reverse: curr→next = prev.'},
+    {n:'3',t:'Advance: prev = curr, curr = next.'},
+    {n:'4',t:'When curr == NULL: set head = prev (new head).'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">reverse</span>() {
+    Node* prev = <span class="kw">nullptr</span>;
+    Node* curr = head;
+    Node* nxt  = <span class="kw">nullptr</span>;
+    tail = head;          <span class="cm">// old head → new tail</span>
+    <span class="kw">while</span> (curr) {
+        nxt = curr-&gt;next; <span class="cm">// 1. save next</span>
+        curr-&gt;next = prev; <span class="cm">// 2. reverse pointer</span>
+        prev = curr;       <span class="cm">// 3. advance prev</span>
+        curr = nxt;        <span class="cm">// 4. advance curr</span>
+    }
+    head = prev;          <span class="cm">// prev = new head</span>
+}`,
+  edges:['Empty list → loop doesn\'t run (safe)','Single node → tail=head=same node, next=nullptr (correct)','MUST update tail — forgetting this breaks append()'],
+  complexity:{time:'O(n)',space:'O(1)'}
+},
+
+{
+  ds:'ll', diff:'medium', source:'practical',
+  title:'SumAdjacent — Each Node = Sum with Next',
+  problem:'Create a new list where each node equals the sum of it and the next node. The last node (no pair) is dropped.',
+  input:'5→10→15 → 15→25\n1→2→3→4 → 3→5→7',
+  output:'15 25\n3 5 7',
+  hint:'Walk until second-to-last. Update each node\'s data to data + next→data. Then delete the last node.',
+  thinking:'Replace each node\'s value with (node + node.next). The last node has no next to sum with, so it gets removed. This reduces size by 1.',
+  steps:[
+    {n:'1',t:'Walk while temp != NULL AND temp→next != NULL'},
+    {n:'2',t:'temp→data += temp→next→data (sum with next)'},
+    {n:'3',t:'Advance: temp = temp→next'},
+    {n:'4',t:'DeleteAt(size−1) to remove the now-unpaired last node'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">sumAdjacent</span>() {
+    Node* temp = head;
+    <span class="kw">while</span> (temp != <span class="kw">nullptr</span> && temp-&gt;next != <span class="kw">nullptr</span>) {
+        temp-&gt;data += temp-&gt;next-&gt;data; <span class="cm">// sum with next</span>
+        temp = temp-&gt;next;
+    }
+    DeleteAt(size - <span class="nm">1</span>);  <span class="cm">// remove last (unpaired)</span>
+}`,
+  edges:['Single node → while loop doesn\'t run, DeleteAt removes the only node → empty list','Two nodes → one pair → result has one node'],
+  complexity:{time:'O(n)',space:'O(1)'}
+},
+
+{
+  ds:'ll', diff:'medium', source:'practical',
+  title:'removeDuplicates — Keep First Occurrence Only',
+  problem:'Remove all duplicate values from the linked list. Keep the first occurrence of each value. Maintain original order.',
+  input:'1→2→3→1→1→5→6→7→5→8 → 1→2→3→5→6→7→8',
+  output:'1 2 3 5 6 7 8',
+  hint:'For each node, scan all subsequent nodes and delete any with the same value. Use deleteAt(j) inside nested walk.',
+  thinking:'Outer pointer moves through list. For each position, inner pointer checks all positions after it for duplicates and deletes them. O(n²) but clean.',
+  steps:[
+    {n:'1',t:'curr walks from index 0 to size−1'},
+    {n:'2',t:'For each curr: runner starts at curr.next (index+1)'},
+    {n:'3',t:'If runner.data == curr.data → deleteAt(j) and adjust indices'},
+    {n:'4',t:'Else advance runner'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">removeDuplicates</span>() {
+    Node* curr = head;
+    <span class="ty">int</span> i = <span class="nm">0</span>;
+    <span class="kw">while</span> (curr) {
+        Node* runner = curr-&gt;next;
+        <span class="ty">int</span> j = i + <span class="nm">1</span>;
+        <span class="kw">while</span> (runner) {
+            Node* nextNode = runner-&gt;next;
+            <span class="kw">if</span> (runner-&gt;data == curr-&gt;data) {
+                DeleteAt(j);        <span class="cm">// remove duplicate</span>
+                runner = curr-&gt;next; <span class="cm">// refresh from curr</span>
+                <span class="kw">for</span>(<span class="ty">int</span> k=i+<span class="nm">1</span>;k&lt;j&&runner;k++) runner=runner-&gt;next;
+            } <span class="kw">else</span> { runner = runner-&gt;next; j++; }
+        }
+        curr = curr-&gt;next; i++;
+    }
+}`,
+  edges:['All same values → only first remains','No duplicates → list unchanged'],
+  complexity:{time:'O(n²)',space:'O(1)'}
+},
+
+{
+  ds:'ll', diff:'hard', source:'practical',
+  title:'Interleave — Split and Alternate Halves',
+  problem:'Given a list 1→2→3→4→5→6, split in half and alternate: first element of group1, first of group2, second of group1, second of group2. Output: 1→4→2→5→3→6.',
+  input:'1→2→3→4→5→6 → 1→4→2→5→3→6\n1→2→3→4 → 1→3→2→4',
+  output:'1 4 2 5 3 6',
+  hint:'Two queues: collect first half and second half separately. Then alternate: dequeue from first, dequeue from second.',
+  thinking:'Split list at midpoint. First half goes into queue1, second half into queue2. Rebuild list by alternating dequeue from each. No vectors allowed — use stacks/queues.',
+  steps:[
+    {n:'1',t:'Find midpoint (size/2). Collect first half into queue1, second half into queue2.'},
+    {n:'2',t:'Rebuild list: alternate dequeue from queue1 and queue2'},
+    {n:'3',t:'Place values back into list nodes in order'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">interleave</span>() {
+    queue&lt;<span class="ty">int</span>&gt; q1, q2;
+    Node* temp = head;
+    <span class="ty">int</span> half = size / <span class="nm">2</span>;
+    <span class="kw">for</span>(<span class="ty">int</span> i=<span class="nm">0</span>; i&lt;half; i++) { q1.push(temp-&gt;data); temp=temp-&gt;next; }
+    <span class="kw">while</span>(temp) { q2.push(temp-&gt;data); temp=temp-&gt;next; }
+    temp = head;
+    <span class="kw">while</span>(!q1.empty()) {
+        temp-&gt;data = q1.front(); q1.pop(); temp=temp-&gt;next;
+        <span class="kw">if</span>(!q2.empty()) { temp-&gt;data = q2.front(); q2.pop(); temp=temp-&gt;next; }
+    }
+}`,
+  edges:['Odd size → last element of second group has no pair from first','Empty → nothing to do'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'ll', diff:'hard', source:'extra',
+  title:'Merge Two Sorted Linked Lists',
+  problem:'Given two sorted linked lists, merge them into one sorted list without creating new nodes.',
+  input:'List1: 1→3→5→7\nList2: 2→4→6',
+  output:'1 2 3 4 5 6 7',
+  hint:'Two pointers (one per list). Always pick the smaller node. When one list ends, attach the rest of the other directly.',
+  thinking:'Recursive or iterative. At each step compare heads, take the smaller one and recursively merge the rest. Attaching the remainder avoids unnecessary comparisons.',
+  steps:[
+    {n:'1',t:'If either list is NULL → return the other (base case)'},
+    {n:'2',t:'Compare a→data and b→data. Pick smaller.'},
+    {n:'3',t:'Set winner→next = mergeSorted(rest of winner, other)'},
+    {n:'4',t:'Return winner'},
+  ],
+  code:`Node* <span class="fn">mergeSorted</span>(Node* a, Node* b) {
+    <span class="kw">if</span> (!a) <span class="kw">return</span> b;  <span class="cm">// a exhausted</span>
+    <span class="kw">if</span> (!b) <span class="kw">return</span> a;  <span class="cm">// b exhausted</span>
+    <span class="kw">if</span> (a-&gt;data &lt;= b-&gt;data) {
+        a-&gt;next = <span class="fn">mergeSorted</span>(a-&gt;next, b);
+        <span class="kw">return</span> a;
+    } <span class="kw">else</span> {
+        b-&gt;next = <span class="fn">mergeSorted</span>(a, b-&gt;next);
+        <span class="kw">return</span> b;
+    }
+}`,
+  edges:['Both empty → return NULL','Equal values → pick either (pick a for stability)'],
+  complexity:{time:'O(n+m)',space:'O(n+m) recursion stack'}
+},
+
+// ══════════════ BST ══════════════
+{
+  ds:'bst', diff:'easy', source:'practical',
+  title:'BST Insert + Find + GetLevel',
+  problem:'Implement insert(val), find(val), and GetLevel(val) for a BST. GetLevel returns the depth (0-indexed) of the node, or -1 if not found.',
+  input:'Insert: 10,5,15,25. GetLevel(100)=-1, find(7)=false, find(10)=true',
+  output:'-1\nNot Found\nFound 10',
+  hint:'BST property: left subtree < root, right subtree > root. GetLevel counts steps taken while searching.',
+  thinking:'Insert: walk until NULL, compare at each node to go left or right. Find: same walk, return true if found. GetLevel: same walk but count steps.',
+  steps:[
+    {n:'1',t:'Insert: compare val with current node. If smaller → go left, if larger → go right. If equal → duplicate (reject). Insert where we hit NULL.'},
+    {n:'2',t:'Find: same traversal. Return true when val == node.data.'},
+    {n:'3',t:'GetLevel: count steps (lvl++) as you traverse. Return lvl when found, -1 when falling off tree.'},
+  ],
+  code:`<span class="kw">int</span> <span class="fn">GetLevel</span>(<span class="ty">int</span> val) {
+    TreeNode&lt;<span class="ty">int</span>&gt;* tmp = root;
+    <span class="ty">int</span> lvl = <span class="nm">0</span>;
+    <span class="kw">while</span> (tmp) {
+        <span class="kw">if</span> (tmp-&gt;data == val) <span class="kw">return</span> lvl;       <span class="cm">// found</span>
+        <span class="kw">else if</span> (val &gt; tmp-&gt;data) { tmp=tmp-&gt;right; lvl++; }
+        <span class="kw">else</span>                    { tmp=tmp-&gt;left;  lvl++; }
+    }
+    <span class="kw">return</span> -<span class="nm">1</span>;  <span class="cm">// not found</span>
+}`,
+  edges:['Empty tree → root is NULL → loop doesn\'t run → return -1','Searching for root value → return 0 immediately'],
+  complexity:{time:'O(h) where h=height',space:'O(1)'}
+},
+
+{
+  ds:'bst', diff:'medium', source:'practical',
+  title:'countLeafNodes — Count Leaves Recursively',
+  problem:'Write countLeafNodes() that counts how many leaf nodes are in the BST. A leaf has no children. Use a recursive traversal.',
+  input:'BST: 50,30,70,20,40,60 (insert order)',
+  output:'3',
+  hint:'Leaf = both children are NULL. Base cases: node==NULL → 0, no children → 1. Recursive: left_leaves + right_leaves.',
+  thinking:'Recursion naturally mirrors tree structure. Process left subtree, process right subtree, combine. A leaf returns 1 (it IS a leaf). NULL node returns 0.',
+  steps:[
+    {n:'1',t:'If node == NULL → return <strong>0</strong>'},
+    {n:'2',t:'If node→left == NULL AND node→right == NULL → return <strong>1</strong> (it\'s a leaf)'},
+    {n:'3',t:'Otherwise → return countLeafHelper(left) + countLeafHelper(right)'},
+  ],
+  code:`<span class="ty">int</span> <span class="fn">leafHelper</span>(TreeNode&lt;<span class="ty">int</span>&gt;* node) {
+    <span class="kw">if</span> (!node) <span class="kw">return</span> <span class="nm">0</span>;                    <span class="cm">// null → 0</span>
+    <span class="kw">if</span> (!node-&gt;left && !node-&gt;right) <span class="kw">return</span> <span class="nm">1</span>; <span class="cm">// leaf → 1</span>
+    <span class="kw">return</span> <span class="fn">leafHelper</span>(node-&gt;left)
+         + <span class="fn">leafHelper</span>(node-&gt;right);  <span class="cm">// sum subtrees</span>
+}
+<span class="ty">int</span> <span class="fn">countLeafNodes</span>() { <span class="kw">return</span> <span class="fn">leafHelper</span>(root); }
+<span class="cm">// BST 50→30,70→20,40,60: leaves = 20, 40, 60 → 3</span>`,
+  edges:['Single node tree → root is a leaf → returns 1','Empty tree → returns 0'],
+  complexity:{time:'O(n)',space:'O(h) recursion stack'}
+},
+
+{
+  ds:'bst', diff:'medium', source:'practical',
+  title:'getClosest(x) — Nearest Value in BST',
+  problem:'Find the value in the BST closest to x (x is NOT in the tree). "Closest" means |node − x| is minimized.',
+  input:'BST: 10,5,15,20 — getClosest(12)',
+  output:'10',
+  hint:'Walk the tree greedily. At each node, check if it\'s closer than current best. Then decide to go left or right based on x vs node.data.',
+  thinking:'BST structure means values closer to x are reachable by navigating left/right. At each step update closest if current node is better. The greedy navigation ensures we visit the most promising path.',
+  steps:[
+    {n:'1',t:'closest = root→data. Start at root.'},
+    {n:'2',t:'At each node: if |node.data − x| < |closest − x| → update closest'},
+    {n:'3',t:'If x < node.data → go left. If x > node.data → go right. If equal → break.'},
+    {n:'4',t:'Return closest when we fall off the tree.'},
+  ],
+  code:`<span class="ty">int</span> <span class="fn">getClosest</span>(<span class="ty">int</span> x) {
+    TreeNode&lt;<span class="ty">int</span>&gt;* curr = root;
+    <span class="ty">int</span> closest = root-&gt;data;
+    <span class="kw">while</span> (curr) {
+        <span class="kw">if</span> (abs(curr-&gt;data - x) &lt; abs(closest - x))
+            closest = curr-&gt;data;     <span class="cm">// better candidate</span>
+        <span class="kw">if</span>      (x &lt; curr-&gt;data) curr = curr-&gt;left;
+        <span class="kw">else if</span> (x &gt; curr-&gt;data) curr = curr-&gt;right;
+        <span class="kw">else</span> <span class="kw">break</span>;               <span class="cm">// exact match (won't happen)</span>
+    }
+    <span class="kw">return</span> closest;
+}`,
+  edges:['Tie in distance → whichever is encountered first in traversal wins','x smaller than all nodes → answer is minimum value','x larger than all nodes → answer is maximum value'],
+  complexity:{time:'O(h)',space:'O(1)'}
+},
+
+{
+  ds:'bst', diff:'hard', source:'extra',
+  title:'Level Order Traversal (BST + Queue = BFS)',
+  problem:'Print the BST nodes level by level, left to right. This is Breadth-First Search (BFS) on a tree using a queue.',
+  input:'BST: insert 10,5,15,3,7,20',
+  output:'10 5 15 3 7 20',
+  hint:'Use a queue. Start with root. Dequeue node, print it, enqueue its left and right children. Repeat.',
+  thinking:'The queue ensures level-by-level processing. Nodes at distance 1 are enqueued first, then their children at distance 2, etc. This is exactly BFS applied to trees.',
+  steps:[
+    {n:'1',t:'If root NULL → return'},
+    {n:'2',t:'Enqueue root. While queue not empty:'},
+    {n:'3',t:'Dequeue front node, print its data'},
+    {n:'4',t:'Enqueue left child (if exists), enqueue right child (if exists)'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">levelOrder</span>() {
+    <span class="kw">if</span> (!root) <span class="kw">return</span>;
+    queue&lt;TreeNode&lt;<span class="ty">int</span>&gt;*&gt; q;
+    q.push(root);
+    <span class="kw">while</span> (!q.empty()) {
+        TreeNode&lt;<span class="ty">int</span>&gt;* node = q.front(); q.pop();
+        cout &lt;&lt; node-&gt;data &lt;&lt; <span class="st">" "</span>;
+        <span class="kw">if</span> (node-&gt;left)  q.push(node-&gt;left);  <span class="cm">// enqueue children</span>
+        <span class="kw">if</span> (node-&gt;right) q.push(node-&gt;right);
+    }
+}`,
+  edges:['Single node tree → just prints root','Skewed tree → prints one per level'],
+  complexity:{time:'O(n)',space:'O(n) queue holds one level at a time'}
+},
+
+{
+  ds:'bst', diff:'hard', source:'extra',
+  title:'Height of BST (Recursive)',
+  problem:'Write getHeight() that returns the height (max depth) of the BST. Empty tree returns -1.',
+  input:'BST: 10,5,15,3 → Height: 2',
+  output:'2',
+  hint:'Base case: NULL node returns -1. Recursive: 1 + max(height(left), height(right)).',
+  thinking:'Height = longest path to a leaf. Recursively: the height is 1 (for the current node) plus the maximum of left and right subtree heights.',
+  steps:[
+    {n:'1',t:'If node == NULL → return <strong>-1</strong>'},
+    {n:'2',t:'leftH = height(node→left). rightH = height(node→right)'},
+    {n:'3',t:'Return <strong>1 + max(leftH, rightH)</strong>'},
+  ],
+  code:`<span class="ty">int</span> <span class="fn">heightHelper</span>(TreeNode&lt;<span class="ty">int</span>&gt;* n) {
+    <span class="kw">if</span> (!n) <span class="kw">return</span> -<span class="nm">1</span>;     <span class="cm">// empty = -1</span>
+    <span class="ty">int</span> L = <span class="fn">heightHelper</span>(n-&gt;left);
+    <span class="ty">int</span> R = <span class="fn">heightHelper</span>(n-&gt;right);
+    <span class="kw">return</span> <span class="nm">1</span> + max(L, R);  <span class="cm">// current level + deeper subtree</span>
+}
+<span class="ty">int</span> <span class="fn">getHeight</span>() { <span class="kw">return</span> <span class="fn">heightHelper</span>(root); }
+<span class="cm">// BST 10,5,15,3: root→5→3 has depth 2 → height = 2</span>`,
+  edges:['Single node → height 0','Skewed tree (like linked list) → height = n−1'],
+  complexity:{time:'O(n)',space:'O(h) recursion stack'}
+},
+
+// ══════════════ STL PATTERNS ══════════════
+{
+  ds:'stl', diff:'easy', source:'practical',
+  title:'removeOldest — Remove Front Element from Queue',
+  problem:'Implement removeOldest(s) using STL (not vector, not array). Input "12345" should output "2345" (removes the first/oldest).',
+  input:'s = 12345',
+  output:'2 3 4 5',
+  hint:'Queue = FIFO. The "oldest" (first-in) is at the front. Just pop once.',
+  thinking:'Queue naturally gives us oldest at front. Pop once removes the oldest element. The remaining elements are in original order.',
+  steps:[
+    {n:'1',t:'Push all elements to queue'},
+    {n:'2',t:'Call q.pop() once → removes front (oldest)'},
+    {n:'3',t:'Print remaining queue front-to-back'},
+  ],
+  code:`queue&lt;<span class="ty">int</span>&gt; <span class="fn">removeOldest</span>(queue&lt;<span class="ty">int</span>&gt; q) {
+    <span class="kw">if</span> (!q.empty()) q.pop(); <span class="cm">// remove oldest (front)</span>
+    <span class="kw">return</span> q;
+}`,
+  edges:['Empty queue → pop does nothing (check empty first)','Single element → queue becomes empty after pop'],
+  complexity:{time:'O(1)',space:'O(1)'}
+},
+
+{
+  ds:'stl', diff:'medium', source:'practical',
+  title:'matchDriver — First Available Driver per Zone',
+  problem:'Given unordered_map<string, vector<string>> (zone→drivers), return the first available driver ID in the rider\'s zone and remove it. Return "No Driver" if none.',
+  input:'Zone "zone12" has drivers ["D201","D305"]. Request zone12.',
+  output:'D201 (and it\'s removed from zone12\'s list)',
+  hint:'Check if zone exists AND vector is not empty. Get [0], erase it from the vector.',
+  thinking:'unordered_map gives O(1) zone lookup. vector [0] gives first available. erase(begin()) removes it for the next request.',
+  steps:[
+    {n:'1',t:'Check if zone key exists in map AND vector is not empty'},
+    {n:'2',t:'If not → return "No Driver"'},
+    {n:'3',t:'Save drivers[zone][0]. Call erase(begin()) to remove it.'},
+    {n:'4',t:'Return saved driver ID'},
+  ],
+  code:`string <span class="fn">matchDriver</span>(unordered_map&lt;string,vector&lt;string&gt;&gt; zones, string zone) {
+    <span class="kw">if</span> (!zones.count(zone) || zones[zone].empty())
+        <span class="kw">return</span> <span class="st">"No Driver"</span>;
+    string drv = zones[zone][<span class="nm">0</span>];
+    zones[zone].erase(zones[zone].begin());
+    <span class="kw">return</span> drv;
+}`,
+  edges:['Zone not in map → "No Driver"','Zone exists but vector is empty → "No Driver"'],
+  complexity:{time:'O(1) average',space:'O(1)'}
+},
+
+{
+  ds:'stl', diff:'medium', source:'practical',
+  title:'findMutualFriends — Friendship System',
+  problem:'Read n friendship pairs (mutual). Then read two users and find their mutual friends. Print in sorted order, no duplicates.',
+  input:'Friends: (1,4),(4,5),(2,1),(9,2),(7,7),(7,3)\nFind mutual friends of A and B',
+  output:'1 2 3',
+  hint:'Use map<int, set<int>>. Each user maps to a set of friends. Mutual = intersection of two sets. Set is already sorted.',
+  thinking:'Set automatically handles duplicates and keeps sorted order. Mutual friends = elements in friends[u] that also appear in friends[v]. Iterate one set and check membership in other.',
+  steps:[
+    {n:'1',t:'For each pair (a,b): friends[a].insert(b), friends[b].insert(a)'},
+    {n:'2',t:'Read users u and v'},
+    {n:'3',t:'For each f in friends[u]: if friends[v].count(f) → print f'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">findMutualFriends</span>(<span class="ty">int</span> n) {
+    map&lt;<span class="ty">int</span>, set&lt;<span class="ty">int</span>&gt;&gt; friends;
+    <span class="kw">for</span> (<span class="ty">int</span> i=<span class="nm">0</span>; i&lt;n; i++) {
+        <span class="ty">int</span> a,b; cin&gt;&gt;a&gt;&gt;b;
+        friends[a].insert(b);
+        friends[b].insert(a);  <span class="cm">// mutual</span>
+    }
+    <span class="ty">int</span> u,v; cin&gt;&gt;u&gt;&gt;v;
+    <span class="kw">for</span> (<span class="ty">int</span> f : friends[u])
+        <span class="kw">if</span> (friends[v].count(f))
+            cout &lt;&lt; f &lt;&lt; <span class="st">" "</span>;
+}`,
+  edges:['User with no friends → empty set → no mutual friends','Users who are friends with each other → they don\'t appear as each other\'s mutual friend'],
+  complexity:{time:'O(n log n)',space:'O(n)'}
+},
+
+{
+  ds:'stl', diff:'medium', source:'practical',
+  title:'countUniqueRoutes — Unique Warehouse Routes',
+  problem:'Read n routes with costs (format: "A-B cost"). Count unique route names. Show each unique route with its minimum cost. No vector/array allowed.',
+  input:'n=5: A-B 10, B-A 6, C-A 3, C-A 7, D-A 2',
+  output:'unique route 4\n(A-B) (B-A) (C-A) (D-A)',
+  hint:'A-B and B-A are DIFFERENT routes. Use map<string,int> where key=route, value=minimum cost.',
+  thinking:'map handles uniqueness automatically (same key → overwrites). For minimum cost, only update if new cost < existing. At end, map.size() = unique routes.',
+  steps:[
+    {n:'1',t:'For each route + cost: if route not in map → insert. Else → min(existing, new cost)'},
+    {n:'2',t:'Print map.size() as unique route count'},
+    {n:'3',t:'Iterate map (already sorted) and print each route'},
+  ],
+  code:`<span class="ty">int</span> <span class="fn">countUniqueRoutes</span>(<span class="ty">int</span> n) {
+    map&lt;string, <span class="ty">int</span>&gt; routes;
+    <span class="kw">for</span> (<span class="ty">int</span> i=<span class="nm">0</span>; i&lt;n; i++) {
+        string r; <span class="ty">int</span> cost;
+        cin &gt;&gt; r &gt;&gt; cost;
+        <span class="kw">if</span> (!routes.count(r)) routes[r] = cost;
+        <span class="kw">else</span> routes[r] = min(routes[r], cost);
+    }
+    cout &lt;&lt; <span class="st">"unique route "</span> &lt;&lt; routes.size() &lt;&lt; endl;
+    <span class="kw">for</span> (<span class="kw">auto</span>&[r,c] : routes) cout &lt;&lt; <span class="st">"("</span> &lt;&lt; r &lt;&lt; <span class="st">") "</span>;
+    <span class="kw">return</span> routes.size();
+}`,
+  edges:['All routes the same name → 1 unique route','C-A appears twice with costs 3 and 7 → min = 3'],
+  complexity:{time:'O(n log n)',space:'O(n)'}
+},
+
+{
+  ds:'stl', diff:'medium', source:'practical',
+  title:'analyze_enrollment — Course Enrollment Analytics',
+  problem:'Given vector<pair<string,string>> (student,course): output (1) unique courses count, (2) unique students count, (3) courses with exactly 1 student. No vectors as main DS.',
+  input:'(Alice,Math),(Bob,Physics),(Sam,Art),(Bob,Math),(Henry,Physics)',
+  output:'3\n4\nArt',
+  hint:'Use set for unique students/courses. Use map<string,set<string>> for courses→students.',
+  thinking:'set handles uniqueness. For "courses with 1 student": map from course to set of enrolled students. Filter entries where set.size()==1.',
+  steps:[
+    {n:'1',t:'For each pair: insert student into students set, course into courses set, and student into courseStudents[course] set'},
+    {n:'2',t:'Print courses.size() and students.size()'},
+    {n:'3',t:'For each entry in courseStudents: if size()==1 → print course name. If none → print -1'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">analyze_enrollment</span>(vector&lt;pair&lt;string,string&gt;&gt; enroll) {
+    set&lt;string&gt; students, courses;
+    map&lt;string, set&lt;string&gt;&gt; cs;
+    <span class="kw">for</span> (<span class="kw">auto</span>&[s,c] : enroll) {
+        students.insert(s); courses.insert(c); cs[c].insert(s);
+    }
+    cout &lt;&lt; courses.size() &lt;&lt; <span class="st">"\n"</span> &lt;&lt; students.size() &lt;&lt; <span class="st">"\n"</span>;
+    <span class="ty">bool</span> found = <span class="kw">false</span>;
+    <span class="kw">for</span> (<span class="kw">auto</span>&[c,ss] : cs)
+        <span class="kw">if</span> (ss.size()==<span class="nm">1</span>) { cout &lt;&lt; c &lt;&lt; <span class="st">"\n"</span>; found=<span class="kw">true</span>; }
+    <span class="kw">if</span> (!found) cout &lt;&lt; <span class="st">"-1"</span>;
+}`,
+  edges:['All courses have multiple students → print -1','Same student enrolls in same course twice → set ignores duplicate'],
+  complexity:{time:'O(n log n)',space:'O(n)'}
+},
+
+{
+  ds:'stl', diff:'hard', source:'quiz',
+  title:'processRequests with Queue — Even/Odd Priority (Quiz 2)',
+  problem:'Customer support: requests with CustomerRequest{int id, string name}. Even IDs processed first (original FIFO order), then odd IDs (original FIFO order). Use only queues.',
+  input:'101 John, 102 Ahmed, 103 Bob, 104 Omar, 105 Rose',
+  output:'102 Ahmed\n104 Omar\n101 John\n103 Bob\n105 Rose',
+  hint:'This is the actual Quiz 2 question. Two queues. Route by id%2. Drain evens first, then odds.',
+  thinking:'The key insight: FIFO must be preserved WITHIN each group. Two separate queues each maintain their own FIFO. No sorting needed — routing preserves order.',
+  steps:[
+    {n:'1',t:'Create queue evens, queue odds'},
+    {n:'2',t:'While input queue not empty: route by id%2==0 → evens, else → odds'},
+    {n:'3',t:'Drain evens: print ID + name, pop. Then drain odds similarly.'},
+  ],
+  code:`<span class="kw">void</span> <span class="fn">processRequests</span>(queue&lt;CustomerRequest&gt; requests) {
+    queue&lt;CustomerRequest&gt; evens, odds;
+    <span class="kw">while</span> (!requests.empty()) {
+        <span class="kw">auto</span> r = requests.front(); requests.pop();
+        <span class="kw">if</span> (r.id % <span class="nm">2</span> == <span class="nm">0</span>) evens.push(r);
+        <span class="kw">else</span> odds.push(r);
+    }
+    <span class="kw">while</span> (!evens.empty()) {
+        cout &lt;&lt; evens.front().id &lt;&lt; <span class="st">" "</span> &lt;&lt; evens.front().name &lt;&lt; endl;
+        evens.pop();
+    }
+    <span class="kw">while</span> (!odds.empty()) {
+        cout &lt;&lt; odds.front().id &lt;&lt; <span class="st">" "</span> &lt;&lt; odds.front().name &lt;&lt; endl;
+        odds.pop();
+    }
+}`,
+  edges:['All even IDs → odds is empty (skip gracefully)','Empty input → both queues empty → nothing printed'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+// ══════════════ MIXED / HARD ══════════════
+{
+  ds:'mixed', diff:'hard', source:'quiz',
+  title:'unmatchedDecks — Pairs Not Summing to Target',
+  problem:'Given a sequence queue and a target number: take pairs of elements (indices 0-1, 2-3, …). If pair sums to target → discard both. Otherwise → keep both. Return kept elements. No vector/array/list.',
+  input:'1 3 3 4 2 3 2 2, target=4',
+  output:'3 4 2 3',
+  hint:'Pop TWO elements at a time. If a+b != target → push both to result. If equal → discard both.',
+  thinking:'Pairs are (1,3)→4=discard, (3,4)→7≠4=keep, (2,3)→5≠4=keep, (2,2)→4=discard. Queue processes in order, two at a time.',
+  steps:[
+    {n:'1',t:'Create result queue. While seq.size() >= 2:'},
+    {n:'2',t:'Pop a = front. Pop b = front.'},
+    {n:'3',t:'If a+b != target → push a then b to result'},
+    {n:'4',t:'Return result'},
+  ],
+  code:`queue&lt;<span class="ty">int</span>&gt; <span class="fn">unmatchedDecks</span>(queue&lt;<span class="ty">int</span>&gt; seq, <span class="ty">int</span> target) {
+    queue&lt;<span class="ty">int</span>&gt; result;
+    <span class="kw">while</span> (seq.size() &gt;= <span class="nm">2</span>) {
+        <span class="ty">int</span> a = seq.front(); seq.pop();
+        <span class="ty">int</span> b = seq.front(); seq.pop();
+        <span class="kw">if</span> (a + b != target) {  <span class="cm">// unmatched → keep</span>
+            result.push(a);
+            result.push(b);
+        }
+        <span class="cm">// else matched → discard both</span>
+    }
+    <span class="kw">return</span> result;
+}`,
+  edges:['Odd number of elements → last unpaired element is NOT part of any pair (problem says pairs)','All pairs match → empty result queue'],
+  complexity:{time:'O(n)',space:'O(n)'}
+},
+
+{
+  ds:'mixed', diff:'hard', source:'quiz',
+  title:'insertSorted + deleteDuplicates (Full LinkedList)',
+  problem:'Build a LinkedList with insertSorted function. Then implement deleteDuplicates. Test with: insert 1,1,2,2,3,1,1,4,5,6,5,7 → sorted: 1,1,1,1,2,2,3,4,5,5,6,7 → after dedup: 1,2,3,4,5,6,7',
+  input:'Values: 1,1,2,2,3,1,1,4,5,6,5,7',
+  output:'After insertSorted: 1 1 1 1 2 2 3 4 5 5 6 7\nAfter deleteDuplicates: 1 2 3 4 5 6 7',
+  hint:'insertSorted: handle head, tail, and middle insertion separately. deleteDuplicates: nested loop — for each node, scan ahead and delete matching values.',
+  thinking:'insertSorted must check 3 cases: val < head (insert before), val > tail (append), else find position. deleteDuplicates uses two pointers: outer walks, inner scans and removes.',
+  steps:[
+    {n:'1',t:'insertSorted: if empty → head=tail=new. If val<head.data → prepend. If val>tail.data → append. Else find correct position in middle.'},
+    {n:'2',t:'deleteDuplicates: outer pointer at each node, inner scans forward deleting all nodes with same value.'},
+  ],
+  code:`<span class="cm">// insertSorted (template version)</span>
+<span class="kw">void</span> <span class="fn">insertSorted</span>(<span class="ty">int</span> val) {
+    Node* newNode = <span class="kw">new</span> Node(val);
+    <span class="kw">if</span> (!head) { head=tail=newNode; size++; <span class="kw">return</span>; }
+    <span class="kw">if</span> (val &lt; head-&gt;data) { newNode-&gt;next=head; head=newNode; size++; <span class="kw">return</span>; }
+    <span class="kw">if</span> (val &gt;= tail-&gt;data) { tail-&gt;next=newNode; tail=newNode; size++; <span class="kw">return</span>; }
+    Node* tmp=head, *nxt=head-&gt;next;
+    <span class="kw">while</span>(nxt && val&gt;=nxt-&gt;data) { tmp=nxt; nxt=nxt-&gt;next; }
+    newNode-&gt;next=nxt; tmp-&gt;next=newNode; size++;
+}
+
+<span class="cm">// deleteDuplicates</span>
+<span class="kw">void</span> <span class="fn">deleteDuplicates</span>() {
+    Node* curr = head; <span class="ty">int</span> i=<span class="nm">0</span>;
+    <span class="kw">while</span>(curr) {
+        Node* runner=curr-&gt;next; <span class="ty">int</span> j=i+<span class="nm">1</span>;
+        <span class="kw">while</span>(runner) {
+            <span class="kw">if</span>(runner-&gt;data==curr-&gt;data) { DeleteAt(j); }
+            <span class="kw">else</span> j++;
+            runner=curr-&gt;next;
+            <span class="kw">for</span>(<span class="ty">int</span> k=i+<span class="nm">1</span>;k&lt;j&&runner;k++) runner=runner-&gt;next;
+        }
+        curr=curr-&gt;next; i++;
+    }
+}`,
+  edges:['insertSorted with duplicates allowed → >= comparison in middle','All same values → deleteDuplicates leaves one'],
+  complexity:{time:'insertSorted O(n), deleteDuplicates O(n²)',space:'O(1)'}
+},
+
+{
+  ds:'mixed', diff:'hard', source:'quiz',
+  title:'reverseWords — Reverse Each Word in Sentence',
+  problem:'Given a sentence, reverse each word individually. Use a LinkedStack<char>. "hello world" → "olleh dlrow".',
+  input:'"hello world"',
+  output:'olleh dlrow',
+  hint:'Push chars to stack until space. On space: pop all (reversed word), add space. After loop: pop remaining stack.',
+  thinking:'A stack reverses. Push chars of each word one by one. When you hit a space, pop all chars → they come out reversed = reversed word. Repeat for next word.',
+  steps:[
+    {n:'1',t:'For each char c: if c != \' \' → push to stack'},
+    {n:'2',t:'If c == \' \' → pop all to result string, append \' \''},
+    {n:'3',t:'After loop: pop remaining stack (last word)'},
+  ],
+  code:`string <span class="fn">reverseWords</span>(<span class="kw">const</span> string& sentence) {
+    stack&lt;<span class="ty">char</span>&gt; st;
+    string result = <span class="st">""</span>;
+    <span class="kw">for</span> (<span class="ty">char</span> c : sentence) {
+        <span class="kw">if</span> (c != <span class="st">' '</span>) {
+            st.push(c);
+        } <span class="kw">else</span> {
+            <span class="kw">while</span> (!st.empty()) { result += st.top(); st.pop(); }
+            result += <span class="st">' '</span>;
+        }
+    }
+    <span class="kw">while</span> (!st.empty()) { result += st.top(); st.pop(); } <span class="cm">// last word</span>
+    <span class="kw">return</span> result;
+}`,
+  edges:['Multiple spaces between words → empty stack on space → empty string added (may produce extra space)','Sentence ends with space → last pop is empty'],
+  complexity:{time:'O(n)',space:'O(max_word_length)'}
+},
+
+{
+  ds:'mixed', diff:'hard', source:'extra',
+  title:'First Non-Repeated Character in Queue (Template)',
+  problem:'Write a template function that takes a queue<T> and returns the first element that appears only once. Use only queue and no other data structures.',
+  input:'queue: a b c a b d → first non-repeated: c',
+  output:'c',
+  hint:'Two passes using queue copy. First pass: count frequency with map. Second pass: find first with frequency == 1.',
+  thinking:'Can\'t use vector/set, but can use map. Copy the queue for frequency counting (first pass). Then use original queue for second pass to find first unique.',
+  steps:[
+    {n:'1',t:'Copy queue. Build freq map by draining the copy.'},
+    {n:'2',t:'Walk original queue. First element with freq[x] == 1 → return it.'},
+    {n:'3',t:'If none found → return default T()'},
+  ],
+  code:`<span class="kw">template</span> &lt;<span class="kw">class</span> T&gt;
+T <span class="fn">firstNonRepeated</span>(queue&lt;T&gt; q) {
+    map&lt;T,<span class="ty">int</span>&gt; freq;
+    queue&lt;T&gt; copy = q;
+    <span class="kw">while</span> (!copy.empty()) {   <span class="cm">// pass 1: count</span>
+        freq[copy.front()]++; copy.pop();
+    }
+    <span class="kw">while</span> (!q.empty()) {      <span class="cm">// pass 2: find first unique</span>
+        <span class="kw">if</span> (freq[q.front()] == <span class="nm">1</span>) <span class="kw">return</span> q.front();
+        q.pop();
+    }
+    <span class="kw">return</span> T();  <span class="cm">// no non-repeated element</span>
+}`,
+  edges:['All elements repeated → return T() (default/empty)','Single element → it\'s the only one → return it'],
+  complexity:{time:'O(n log n)',space:'O(n)'}
+},
+
+];
+
+// ══════════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════════
+let revealed = new Set(JSON.parse(localStorage.getItem('dsa_revealed')||'[]'));
+let activeDS = 'all';
+let activeDiff = 'all';
+let activeSource = 'all';
+let searchQuery = '';
+
+// ══════════════════════════════════════════════════════════════
+//  RENDER ENGINE
+// ══════════════════════════════════════════════════════════════
+const DS_CONFIG = {
+  stack: { label:'Stack', icon:'📚', color:'rose', pill:'LIFO · Validation · Monotonic' },
+  queue: { label:'Queue', icon:'🎯', color:'sky',  pill:'FIFO · Priority · Simulation' },
+  ll:    { label:'Linked List', icon:'🔗', color:'lav',  pill:'Pointers · In-place · Traversal' },
+  bst:   { label:'BST & Trees', icon:'🌳', color:'sage', pill:'Recursive · Level-order · Search' },
+  stl:   { label:'STL Patterns', icon:'⚙️', color:'peach',pill:'map · set · unordered_map' },
+  mixed: { label:'Mixed / Hard', icon:'🏆', color:'lilac',pill:'Combined DS · Real Exam Problems' },
+};
+
+function getFiltered() {
+  return QUESTIONS.filter(q => {
+    const dsOk = activeDS === 'all' || q.ds === activeDS;
+    const diffOk = activeDiff === 'all' || q.diff === activeDiff;
+    const srcOk = activeSource === 'all' || q.source === activeSource;
+    const srchOk = !searchQuery || 
+      q.title.toLowerCase().includes(searchQuery) ||
+      q.problem.toLowerCase().includes(searchQuery) ||
+      q.hint.toLowerCase().includes(searchQuery);
+    return dsOk && diffOk && srcOk && srchOk;
+  });
+}
+
+function renderAll() {
+  const root = document.getElementById('sectionsRoot');
+  const filtered = getFiltered();
+  root.innerHTML = '';
+
+  const byDS = {};
+  filtered.forEach(q => {
+    if (!byDS[q.ds]) byDS[q.ds] = [];
+    byDS[q.ds].push(q);
+  });
+
+  const order = ['stack','queue','ll','bst','stl','mixed'];
+  let globalNum = 0;
+
+  order.forEach(ds => {
+    if (!byDS[ds] || byDS[ds].length === 0) return;
+    const cfg = DS_CONFIG[ds];
+    const sorted = [...byDS[ds]].sort((a,b) => {
+      const d = {easy:0,medium:1,hard:2};
+      return d[a.diff] - d[b.diff];
+    });
+
+    const secEl = document.createElement('div');
+    secEl.className = `section ds-${ds}`;
+    secEl.id = ds === 'll' ? 'll' : ds === 'bst' ? 'bst' : ds;
+
+    secEl.innerHTML = `
+      <div class="section-header">
+        <div class="section-icon">${cfg.icon}</div>
+        <div class="section-meta">
+          <div class="section-title">${cfg.label}</div>
+          <div class="section-desc">${cfg.pill}</div>
+        </div>
+        <div class="section-pills">
+          <span class="section-pill" style="color:var(--${cfg.color}3);border-color:var(--${cfg.color}2);background:rgba(var(--${cfg.color}2-rgb,0,0,0),.08)">
+            ${sorted.length} questions
+          </span>
+        </div>
+      </div>
+    `;
+
+    sorted.forEach(q => {
+      globalNum++;
+      secEl.appendChild(buildCard(q, globalNum));
+    });
+
+    root.appendChild(secEl);
+  });
+
+  const empty = document.getElementById('emptyState');
+  empty.classList.toggle('hidden', filtered.length > 0);
+  updateProgress();
+  updateCounts();
+}
+
+function buildCard(q, num) {
+  const id = `q-${q.ds}-${q.title.replace(/\W+/g,'-').toLowerCase()}`;
+  const isRevealed = revealed.has(id);
+  
+  const diffLabel = {easy:'Easy',medium:'Medium',hard:'Hard'}[q.diff];
+  const srcLabel = {practical:'Practical',quiz:'Quiz',practice:'Practice',extra:'Extra'}[q.source];
+
+  const div = document.createElement('div');
+  div.className = `q-card${isRevealed ? ' revealed' : ''}`;
+  div.id = `card-${id}`;
+
+  const stepsHtml = q.steps.map(s =>
+    `<li><span class="step-n">${s.n}</span><span class="step-t">${s.t}</span></li>`
+  ).join('');
+
+  const edgesHtml = q.edges.map(e =>
+    `<div class="edge-item"><span class="edge-icon">⚠</span><span class="edge-text">${e}</span></div>`
+  ).join('');
+
+  div.innerHTML = `
+    <div class="q-header" onclick="toggleExpand('${id}')">
+      <div class="q-num">${num}</div>
+      <div class="q-content">
+        <div class="q-title">${q.title}</div>
+        <div class="q-meta-row">
+          <span class="badge badge-${q.diff}">${diffLabel}</span>
+          <span class="badge badge-exam">${srcLabel}</span>
+          <span class="badge badge-source">${q.ds.toUpperCase()}</span>
+        </div>
+      </div>
+      <div class="q-toggle">▼</div>
+    </div>
+
+    <!-- Problem always visible -->
+    <div style="padding:0 22px 14px;font-size:13px;color:var(--ink2);line-height:1.7;border-top:1px solid var(--cream3);padding-top:14px;margin-top:0" id="qbody-${id}">
+      <div style="margin-bottom:10px">${q.problem}</div>
+      
+      <!-- IO -->
+      <div class="q-io">
+        <div class="q-io-col">
+          <div class="q-io-label">Input / Example</div>
+          <div class="q-io-val">${q.input}</div>
+        </div>
+        <div class="q-io-col">
+          <div class="q-io-label">Expected Output</div>
+          <div class="q-io-val">${q.output}</div>
+        </div>
+      </div>
+
+      <!-- Hint -->
+      <div class="q-hint">
+        <span class="q-hint-icon">💡</span>
+        <span class="q-hint-text">${q.hint}</span>
+      </div>
+
+      <!-- Reveal button -->
+      <button class="q-reveal-btn${isRevealed?' revealed':''}" id="btn-${id}" onclick="toggleReveal('${id}',event)">
+        ${isRevealed ? '✓ Answer Shown' : '👁 Show Answer'}
+      </button>
+    </div>
+
+    <!-- Answer (hidden until revealed) -->
+    <div class="q-answer" id="ans-${id}">
+      <div class="q-answer-inner">
+        <div class="ans-section">
+          <div class="ans-label">How to Think About It</div>
+          <div class="ans-thinking">${q.thinking}</div>
+        </div>
+        <div class="ans-section">
+          <div class="ans-label">Step-by-Step Strategy</div>
+          <ul class="steps-list">${stepsHtml}</ul>
+        </div>
+        <div class="ans-section">
+          <div class="ans-label">C++ Solution with Explanation</div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">C++</span>
+              <div class="code-dots">
+                <div class="code-dot" style="background:#ff5f57"></div>
+                <div class="code-dot" style="background:#febc2e"></div>
+                <div class="code-dot" style="background:#28c840"></div>
+              </div>
+            </div>
+            <pre>${q.code}</pre>
+          </div>
+        </div>
+        <div class="ans-section">
+          <div class="ans-label">Edge Cases to Remember</div>
+          <div class="edge-box">${edgesHtml}</div>
+        </div>
+        <div class="ans-section">
+          <div class="ans-label">Complexity</div>
+          <div class="cpx-row">
+            <div class="cpx-chip"><span class="cpx-label">Time</span><span class="cpx-val" style="color:var(--sage3)">${q.complexity.time}</span></div>
+            <div class="cpx-chip"><span class="cpx-label">Space</span><span class="cpx-val" style="color:var(--sky3)">${q.complexity.space}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Hide body if card is collapsed
+  const bodyDiv = div.querySelector(`#qbody-${id}`);
+  if (!isRevealed) {
+    bodyDiv.style.display = 'none'; 
+  }
+
+  return div;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INTERACTIONS
+// ══════════════════════════════════════════════════════════════
+function toggleExpand(id) {
+  const body = document.getElementById(`qbody-${id}`);
+  if (!body) return;
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : '';
+}
+
+function toggleReveal(id, e) {
+  e.stopPropagation();
+  const card = document.getElementById(`card-${id}`);
+  const btn = document.getElementById(`btn-${id}`);
+  const ans = document.getElementById(`ans-${id}`);
+  const body = document.getElementById(`qbody-${id}`);
+
+  if (revealed.has(id)) {
+    revealed.delete(id);
+    card.classList.remove('revealed');
+    btn.textContent = '👁 Show Answer';
+    btn.classList.remove('revealed');
+  } else {
+    revealed.add(id);
+    card.classList.add('revealed');
+    btn.textContent = '✓ Answer Shown';
+    btn.classList.add('revealed');
+    body.style.display = '';
+  }
+
+  localStorage.setItem('dsa_revealed', JSON.stringify([...revealed]));
+  updateProgress();
+}
+
+function filterDS(ds, el) {
+  activeDS = ds;
+  document.querySelectorAll('.sidebar .nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  renderAll();
+  window.scrollTo(0, 0);
+}
+
+function filterDiff(diff, el) {
+  activeDiff = activeDiff === diff ? 'all' : diff;
+  renderAll();
+}
+
+function filterDiff2(diff, el) {
+  activeDiff = activeDiff === diff ? 'all' : diff;
+  renderAll();
+}
+
+function filterSource(src, el) {
+  activeSource = src;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderAll();
+}
+
+function handleSearch(val) {
+  searchQuery = val.toLowerCase().trim();
+  renderAll();
+}
+
+function revealAll() {
+  QUESTIONS.forEach(q => {
+    const id = `q-${q.ds}-${q.title.replace(/\W+/g,'-').toLowerCase()}`;
+    revealed.add(id);
+  });
+  localStorage.setItem('dsa_revealed', JSON.stringify([...revealed]));
+  renderAll();
+}
+
+function resetAll() {
+  revealed.clear();
+  localStorage.removeItem('dsa_revealed');
+  renderAll();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  PROGRESS
+// ══════════════════════════════════════════════════════════════
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const solved = QUESTIONS.filter(q => {
+    const id = `q-${q.ds}-${q.title.replace(/\W+/g,'-').toLowerCase()}`;
+    return revealed.has(id);
+  }).length;
+  const pct = total ? Math.round(solved/total*100) : 0;
+
+  document.getElementById('sbFill').style.width = pct + '%';
+  document.getElementById('sbText').textContent = `${solved} of ${total} revealed`;
+  document.getElementById('sbLabel').textContent = pct + '%';
+
+  // Toast
+  const circ = 2 * Math.PI * 17.5;
+  const offset = circ - (pct / 100 * circ);
+  document.getElementById('toastRing').style.strokeDashoffset = offset;
+  document.getElementById('toastPct').textContent = pct + '%';
+  document.getElementById('toastMain').textContent = `${solved} / ${total} solved`;
+}
+
+function updateCounts() {
+  const dsCounts = {};
+  const diffCounts = {};
+  QUESTIONS.forEach(q => {
+    dsCounts[q.ds] = (dsCounts[q.ds]||0) + 1;
+    diffCounts[q.diff] = (diffCounts[q.diff]||0) + 1;
+  });
+
+  document.getElementById('cnt-all').textContent = QUESTIONS.length;
+  ['stack','queue','ll','bst','stl','mixed'].forEach(ds => {
+    const el = document.getElementById(`cnt-${ds}`);
+    if (el) el.textContent = dsCounts[ds] || 0;
+  });
+  ['easy','medium','hard'].forEach(d => {
+    const el = document.getElementById(`cnt-${d}`);
+    if (el) el.textContent = diffCounts[d] || 0;
+  });
+
+  // sidebar stats
+  const statsEl = document.getElementById('sbStats');
+  statsEl.innerHTML = `
+    <span class="stat-pill" style="background:rgba(184,216,192,.3);color:var(--sage3)">Easy: ${diffCounts.easy||0}</span>
+    <span class="stat-pill" style="background:rgba(184,216,240,.3);color:var(--sky3)">Med: ${diffCounts.medium||0}</span>
+    <span class="stat-pill" style="background:rgba(212,197,240,.3);color:var(--lav3)">Hard: ${diffCounts.hard||0}</span>
+  `;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════════
+renderAll();
+</script>
+</body>
+</html>
